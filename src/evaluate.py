@@ -472,11 +472,12 @@ def get_model_spec(name: str, model_id: Optional[str] = None) -> ModelSpec:
     if name == "mammoth":
         cfg = cfg_all.get("mammoth", {})
         ext = crear_extractor_mammoth()
+        is_local = "localhost" in ext.base_url or "127.0.0.1" in ext.base_url
         return ModelSpec(
             name="mammoth",
             eval_fn=ext.evaluar_nota,
             sovereignty_pts=float(cfg.get("sovereignty_pts", 5.0)),
-            cost_per_note_usd=float(cfg.get("default_cost_per_note_usd", 0.00005)),
+            cost_per_note_usd=0.0 if is_local else float(cfg.get("default_cost_per_note_usd", 0.00005)),
         )
     if name == "chatgpt" or name.startswith("chatgpt_"):
         profile = "chatgpt_4o_mini" if name == "chatgpt" else name

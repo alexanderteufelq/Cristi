@@ -126,10 +126,9 @@ def _llamar_decisions_api(
     """Llama a `POST /api/v1/decisions` de OpenRouter para `baseten/mammoth-1`."""
     validar_payload_sin_pii(state)
 
-    headers = {
-        "Content-Type": "application/json",
-        "Authorization": f"Bearer {api_key}",
-    }
+    headers = {"Content-Type": "application/json"}
+    if api_key:
+        headers["Authorization"] = f"Bearer {api_key}"
     if "openrouter.ai" in base_url:
         headers["HTTP-Referer"] = "https://bitbucket.org/proyectos_ateufel/cristi"
         headers["X-Title"] = "Cristi Clinical Trial Matcher (Mammoth-1)"
@@ -168,7 +167,8 @@ class MammothExtractor:
         nota_row: Dict[str, str],
         ya_anonimizada: bool = True,
     ) -> Dict[str, object]:
-        if not self.api_key and self._call is _llamar_decisions_api:
+        is_local = "localhost" in self.base_url or "127.0.0.1" in self.base_url
+        if not self.api_key and not is_local and self._call is _llamar_decisions_api:
             raise RuntimeError(
                 "Falta OPENROUTER_API_KEY para 'mammoth' (`baseten/mammoth-1`). Configura `.env`."
             )
@@ -239,11 +239,12 @@ class MammothExtractor:
 
         usage = raw.get("usage", {})
         p_tok = int(usage.get("input_tokens", 0)) if isinstance(usage, dict) else 0
-        costo = (
-            round(float(usage["cost"]), 6)
-            if isinstance(usage, dict) and usage.get("cost") is not None
-            else round((p_tok * 0.10) / 1_000_000, 6)
-        )
+        if is_local:
+            costo = 0.0
+        elif isinstance(usage, dict) and usage.get("cost") is not None:
+            costo = round(float(usage["cost"]), 6)
+        else:
+            costo = round((p_tok * 0.10) / 1_000_000, 6)
 
         return construir_salida_estandar(
             nota_row=nota_row,
@@ -260,9 +261,9 @@ class MammothExtractor:
 def crear_extractor_mammoth(
     decision_client: Optional[Callable[..., Dict[str, object]]] = None,
 ) -> MammothExtractor:
-    """Crea el extractor Mammoth-1 leyendo config/models.json y OPENROUTER_API_KEY de .env."""
+    """Crea el extractor Mammoth-1 leyendo config/models.json (y MAMMOTH_BASE_URL opcional)."""
     cfg = cargar_config_modelos().get("mammoth", {})
-    base_url = str(cfg.get("base_url", "https://openrouter.ai/api/v1"))
+    base_url = env_str("MAMMOTH_BASE_URL", str(cfg.get("base_url", "https://openrouter.ai/api/v1")))
     model = str(cfg.get("model_id", "baseten/mammoth-1"))
     api_key = env_str("OPENROUTER_API_KEY", "")
     threshold = env_float("MAMMOTH_CONFIDENCE_THRESHOLD", float(cfg.get("confidence_threshold", 0.65)))
