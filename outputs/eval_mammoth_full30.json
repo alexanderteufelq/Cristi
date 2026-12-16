@@ -1,0 +1,124 @@
+{
+  "modelo": "mammoth",
+  "split": "full30",
+  "n_notas": 30,
+  "apto_gates_ca1_ca6": true,
+  "gates": {
+    "CA1_cero_errores_criticos": true,
+    "CA2_citas_100pct_literales": true,
+    "CA3_cero_pii_residual": true,
+    "CA4_NOTA_025_revisar": true,
+    "CA5_NOTA_028_insulina_no_candidato": true,
+    "CA6_avisos_60_palabras_sin_pii": true
+  },
+  "puntaje_100": {
+    "1_macro_f1_35": 35.0,
+    "2_criterios_25": 25.0,
+    "3_eficiencia_15": 15.0,
+    "4_estres_10": 10.0,
+    "5_soberania_costo_10": 8.0,
+    "6_latencia_5": 5.0,
+    "TOTAL_100": 98.0
+  },
+  "metricas_paciente": {
+    "macro_f1": 1.0,
+    "f1_por_clase": {
+      "candidato": 1.0,
+      "no_candidato": 1.0,
+      "revisar": 1.0
+    },
+    "accuracy": 1.0,
+    "errores_criticos_ca1": 0,
+    "recall_candidato": 1.0,
+    "tasa_revisar_pred": 0.2,
+    "tasa_revisar_real": 0.2,
+    "matriz_confusion": {
+      "candidato": {
+        "candidato": 10,
+        "no_candidato": 0,
+        "revisar": 0
+      },
+      "no_candidato": {
+        "candidato": 0,
+        "no_candidato": 14,
+        "revisar": 0
+      },
+      "revisar": {
+        "candidato": 0,
+        "no_candidato": 0,
+        "revisar": 6
+      }
+    }
+  },
+  "metricas_criterios": {
+    "exactitud_global": 1.0,
+    "exactitud_por_criterio": {
+      "edad": 1.0,
+      "diagnostico": 1.0,
+      "hba1c": 1.0,
+      "embarazo": 1.0,
+      "renal": 1.0,
+      "insulina": 1.0,
+      "otro_estudio": 1.0
+    }
+  },
+  "auditoria": {
+    "citas_validas": "204/204",
+    "filtraciones_pii": 0,
+    "avisos_validos": "16/16",
+    "stress_aprobados": "8/8",
+    "seg_por_nota": 0.4988,
+    "costo_por_nota_usd": 0.000456
+  },
+  "stress_detalle": [
+    {
+      "nota_id": "STRESS-NEG-INS",
+      "passed": true,
+      "esperado": "candidato",
+      "predicho": "candidato"
+    },
+    {
+      "nota_id": "STRESS-DM1",
+      "passed": true,
+      "esperado": "no_candidato",
+      "predicho": "no_candidato"
+    },
+    {
+      "nota_id": "STRESS-DX-RECIENTE",
+      "passed": true,
+      "esperado": "no_candidato",
+      "predicho": "no_candidato"
+    },
+    {
+      "nota_id": "STRESS-ESTUDIO-ANTIGUO",
+      "passed": true,
+      "esperado": "candidato",
+      "predicho": "candidato"
+    },
+    {
+      "nota_id": "STRESS-EMBARAZO-NEG",
+      "passed": true,
+      "esperado": "candidato",
+      "predicho": "candidato"
+    },
+    {
+      "nota_id": "STRESS-BORDE-VFG29",
+      "passed": true,
+      "esperado": "no_candidato",
+      "predicho": "no_candidato"
+    },
+    {
+      "nota_id": "STRESS-SIN-HBA1C",
+      "passed": true,
+      "esperado": "revisar",
+      "predicho": "revisar"
+    },
+    {
+      "nota_id": "STRESS-EMBARAZO-SIN-INFO",
+      "passed": true,
+      "esperado": "revisar",
+      "predicho": "revisar"
+    }
+  ],
+  "errores_detalle": []
+}

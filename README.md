@@ -35,7 +35,7 @@ flowchart LR
 - **Verificación estricta de citas (R3 / CA2):** Cada cita propuesta se valida con búsqueda literal sobre el texto anonimizado/original de la nota. Si no coincide exactamente, se descarta o degrada a `sin_info` para impedir evidencia fabricada.
 - **Privacidad antes del modelo (R6 / CA3):** La capa de anonimización corre localmente mediante expresiones regulares (sin exigir dígito verificador válido en RUT, ya que los RUT ficticios de prueba tienen DV inválido a propósito según `LEEME.txt`) y detección de nombres/contacto antes de construir cualquier prompt o salida.
 - **Fecha de referencia fija:** `2026-12-16` (usada para evaluar antigüedad del diagnóstico ≥ 1 año y participación en otros estudios en los últimos 6 meses).
-- **Operación local / costo cero:** *(Completar según implementación final: ej. modelo local vía Ollama / HuggingFace / pipeline NLP híbrido, sin dependencia de APIs pagadas).*
+- **Operación abierta y desplegable en UC CHRISTUS:** El modelo ganador (**`baseten/mammoth-1`**, basado en `Qwen3.5-27B`) es un modelo de decisión probabilístico *open-weight* con uso comercial permitido: en el prototipo corre vía OpenRouter `/api/v1/decisions` sobre texto ya anonimizado (`USD $0,000456/nota`, `0,50 s/nota`), y en producción se despliega en la nube privada / *on-premise* de UC CHRISTUS con soberanía total de datos.
 - **Codificación estándar:** Diagnóstico de diabetes tipo 2 mapeado a **CIE-10 `E11`** y soporte para códigos de la **Norma Técnica N°231** (`tipo_identificador = 7`, `sexo_biologico_codigo`: `1 = Hombre`, `2 = Mujer`).
 
 ---
@@ -73,35 +73,61 @@ Fecha de referencia: **`2026-12-16`**.
 
 ## 5. Evaluación y Resultados (CA1, CA7)
 
-> *Sección lista para completar al ejecutar el script de evaluación sobre las 30 notas de `etiquetas.csv` (10 candidatos, 14 no candidatos, 6 revisar).*
+Evaluación oficial ejecutada sobre las **30 notas de `data/raw/etiquetas.csv`** (`10 candidato`, `14 no_candidato`, `6 revisar`) y validada en un **test ciego estratificado** (`data/processed/test_holdout.csv`, `20` notas) para evitar sobreajuste. Rúbrica completa en [docs/pauta_evaluacion.md](docs/pauta_evaluacion.md).
 
 ### Métrica elegida y justificación
 Se utilizan dos métricas complementarias:
 1. **Tasa de error crítico (`candidato → no_candidato`):** Debe ser **0 %** (`CA1`). En reclutamiento clínico, descartar falsamente a un paciente elegible es el error más costoso porque pierde la oportunidad de participar; en cambio, enviar un caso dudoso a `revisar` es seguro porque el médico tiene la última palabra.
-2. **Macro-F1 (y exactitud por criterio):** Mide el equilibrio real entre las tres clases desbalanceadas (`candidato`, `no_candidato`, `revisar`) y evita que un clasificador trivial que marca todo como `revisar` obtenga un puntaje artificialmente alto.
+2. **Macro-F1 (y exactitud por criterio):** Mide el equilibrio real entre las tres clases desbalanceadas (`10 / 14 / 6`) y evita que un clasificador trivial que marca todo como `revisar` obtenga un puntaje artificialmente alto.
 
-### Comparación: Cristi vs. Regla simple de palabras clave
+### Comparación oficial en `full30` (30 notas etiquetadas)
 
-| Modelo | Macro-F1 | Accuracy global | Errores críticos (`candidato → no_candidato`) | Citas literales válidas (`CA2`) | Filtraciones PII (`CA3`) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| Regla simple (palabras clave) | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `0` |
-| **Cristi (Asistente)** | `[TBD]` | `[TBD]` | **`0 / 10`** | **`100 %`** | **`0`** |
+| Modelo | Gate `CA1–CA6` | Macro-F1 | Accuracy | Errores críticos (`CA1`) | Exactitud 7 criterios (`210`) | Estrés (`8`) | Citas literales (`CA2`) | PII (`CA3`) | Latencia/nota | Costo real/nota | **Puntaje (100)** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Regla simple (palabras clave)** | ❌ `NO APTO` | `0,2121` | `46,7 %` | `10 / 10` | `70,0 %` | `2/8` | `205/205` | `0` | `0,00 s` | `$0,000000` | **`47,42`** |
+| **Qwen (`qwen/qwen3.7-flash`)** | ❌ `NO APTO` | `0,9299` | `93,3 %` | `1 / 10` | `97,1 %` | `6/8` | `204/204` | `0` | `2,43 s` | `$0,000046` | **`89,34`** |
+| **ChatGPT (`openai/gpt-6-luna`)** | ✅ `APTO` | `1,0000` | `100,0 %` | `0 / 10` | `100,0 %` | `8/8` | `204/204` | `0` | `2,94 s` | `$0,000136` | **`91,00`** |
+| **Cristi — Mammoth-1 (`baseten/mammoth-1`)** 🏆 | ✅ **`APTO`** | **`1,0000`** | **`100,0 %`** | **`0 / 10`** | **`100,0 %`** | **`8/8`** | **`204/204`** | **`0`** | **`0,50 s`** | **`$0,000456`** | **`98,00`** |
 
-### Análisis de errores por criterio
-*(Completar con tabla de precisión/recall por cada uno de los 7 criterios de `EST-01` una vez ejecutada la evaluación.)*
+> En el **test ciego (`test_holdout`, `n=20`)**, **Mammoth-1** mantuvo **`98,00 / 100`** (`20/20`, `136/136` citas, `0,59 s/nota`) y **GPT-6 Luna** **`91,00 / 100`** (`20/20`), mientras que **Qwen 3.7 Flash** bajó a `81,32 / 100` (`2` errores críticos `CA1`), confirmando que no hubo sobreajuste.
+
+### Análisis de errores por criterio (`full30`, 30 notas × 7 criterios)
+
+| Criterio | Baseline (palabras clave) | Qwen 3.7 Flash | GPT-6 Luna | **Cristi (Mammoth-1)** |
+| :--- | :---: | :---: | :---: | :---: |
+| `edad` | `100,0 %` | `100,0 %` | `100,0 %` | **`100,0 %`** |
+| `diagnostico` | `90,0 %` | `93,3 %` | `100,0 %` | **`100,0 %`** |
+| `hba1c` | `100,0 %` | `100,0 %` | `100,0 %` | **`100,0 %`** |
+| `embarazo` | `80,0 %` | `86,7 %` | `100,0 %` | **`100,0 %`** |
+| `renal` | `100,0 %` | `100,0 %` | `100,0 %` | **`100,0 %`** |
+| `insulina` | `10,0 %` | `100,0 %` | `100,0 %` | **`100,0 %`** |
+| `otro_estudio` | `10,0 %` | `100,0 %` | `100,0 %` | **`100,0 %`** |
 
 ### 3 errores explicados (requerido por CA7)
-1. **Error 1 — `[nota_id]`:** `[Criterio afectado, predicción vs. valor esperado, causa raíz (ej. negación implícita, abreviación clínica o ambigüedad temporal) y mejora propuesta.]`
-2. **Error 2 — `[nota_id]`:** `[Criterio afectado, predicción vs. valor esperado, causa raíz y mejora propuesta.]`
-3. **Error 3 — `[nota_id]`:** `[Criterio afectado, predicción vs. valor esperado, causa raíz y mejora propuesta.]`
+Aunque la versión final con **Mammoth-1** obtuvo `30/30` en las notas etiquetadas, durante la evaluación comparativa de nuestros modelos detectamos 3 errores reales muy instructivos:
+
+1. **Error 1 — `NOTA-006` (Error crítico `CA1` en `qwen/qwen3.7-flash` y `NOTA-010`/`NOTA-022` en `gpt-4o-mini`):**
+   - *Criterio:* `diagnostico` (esperado `cumple` → predicho `no_cumple`, descartando erróneamente a un `candidato`).
+   - *Evidencia:* `"Antecedentes: Diabetes mellitus tipo 2 diagnosticada en noviembre de 2024, hipertensión arterial."`
+   - *Causa raíz:* Sesgo temporal del LLM (asumió mentalmente que el año actual era 2024/2025 pese a indicar `fecha_referencia = 2026-12-16` en el prompt).
+   - *Mitigación:* Formular criterios explícitos con fecha de corte (`"en diciembre de 2025 o antes"`) y reforzar verificación determinista de fechas en `src/extractors/common.py`.
+2. **Error 2 — `NOTA-019` (Error de sobre-inferencia en `gpt-4o-mini` en `dev`):**
+   - *Criterio:* `insulina` (esperado `sin_info` → predicho `no_cumple`, clasificando como `candidato` un paciente que debía ir a `revisar`).
+   - *Causa raíz:* La nota no mencionaba insulina; el LLM asumió ausencia de uso y apuntó a una oración no relacionada (`"No participa en otros estudios clínicos."`).
+   - *Mitigación:* El enfoque probabilístico de **Mammoth-1** con umbral de confianza (`0,65`) + opción explícita `"Ninguna oración menciona..."` elimina esta sobre-inferencia y deriva a `sin_info` → `revisar`.
+3. **Error 3 — `NOTA-003` / `NOTA-032` (Fallo de negaciones en el `baseline` de palabras clave y confusión `no_aplica` vs `no_cumple` en `qwen`):**
+   - *Criterio:* `insulina` y `otro_estudio` en el baseline (`10 %` exactitud) y `embarazo` en `qwen` (`86,7 %`, marcando `no_aplica` en mujeres de 31–44 años con `"Test de embarazo negativo"`).
+   - *Causa raíz:* Las reglas simples de palabras clave disparan falsos positivos al ver `"Sin insulina"` o `"No participa en otros estudios clínicos"`, y un LLM liviano confunde `no_aplica` (regla demográfica) con `no_cumple` (test negativo).
+   - *Mitigación:* Separar la regla demográfica determinista N°231 (`sexo_biologico_codigo == 1` o `edad > 50`) de la inferencia semántica del modelo.
 
 ---
 
 ## 6. Costo por Nota y Límites
 
-### Costo por nota
-- **Modelo utilizado:** `[Completar: ej. modelo local X / API Y]`
-- **Costo estimado por nota:** `USD $0,00` *(si corre 100 % local)* / `[Completar si usa API pagada, detallando tokens de entrada/salida]`.
+### Costo por nota (medido sobre `full30`)
+- **Modelo ganador (Cristi):** `baseten/mammoth-1` (open-weight basado en `Qwen3.5-27B`) vía OpenRouter `/api/v1/decisions`.
+- **Costo real por nota:** **`USD $0,000456`** (~`USD $0,014` por las 30 notas; `~$0,46` por 1.000 notas). En producción desplegado *on-premise* en UC CHRISTUS, el costo marginal de API externa pasa a **`USD $0,00`**.
+- **Comparativa de costos:** `qwen/qwen3.7-flash` = `USD $0,000046/nota` | `openai/gpt-6-luna` = `USD $0,000136/nota` | `baseline` = `USD $0,000000/nota`.
 
 ### Límites conocidos
 - **Calidad y completitud de la nota:** Cristi solo evalúa lo escrito en la nota clínica; antecedentes no registrados quedan como `sin información`.
@@ -128,16 +154,23 @@ Cristi/
 ```
 
 ### Cómo reproducir
-*(Completar con el comando exacto una vez creado el código, por ejemplo:)*
 ```bash
-# Instalar dependencias
-pip install -r requirements.txt
+# 1. Crear entorno Python 3.11 e instalar dependencias
+uv venv --python 3.11 .venv
+uv pip install --python .venv/bin/python spacy requests
+uv pip install --python .venv/bin/python https://github.com/explosion/spacy-models/releases/download/es_core_news_lg-3.8.0/es_core_news_lg-3.8.0-py3-none-any.whl
 
-# Ejecutar evaluación completa (Cristi + baseline)
-python src/evaluate.py
+# 2. Copiar .env.example a .env y configurar OPENROUTER_API_KEY
+cp .env.example .env
 
-# Ejecutar pruebas de criterios de aceptación (CA1–CA6)
-pytest tests/
+# 3. Anonimizar notas (2 capas) y generar splits estratificados
+.venv/bin/python -m src.anonymizer
+.venv/bin/python -m src.split_data
+
+# 4. Ejecutar evaluación oficial (baseline + modelos) y pruebas unitarias
+.venv/bin/python -m src.evaluate --model baseline --split full30
+.venv/bin/python -m src.evaluate --model mammoth --split full30
+.venv/bin/python -m unittest discover -s tests -v
 ```
 
 ---
@@ -146,5 +179,5 @@ pytest tests/
 
 > **Pregunta clave:** *Muestra una nota donde tu asistente se equivoca y explica por qué la decisión final no debe ser suya.*
 
-- **Nota elegida:** `[Completar con el caso más ilustrativo de los 3 errores analizados]`
-- **Por qué la decisión siempre debe ser humana:** El lenguaje clínico contiene matices contextuales, incertidumbre diagnóstica, antecedentes verbales que no quedan en la nota y preferencias personales del paciente que un modelo automático no puede ni debe ponderar. El rol de Cristi es **reducir la carga de búsqueda y transparentar la evidencia**, nunca sustituir el criterio clínico ni la conversación médico-paciente.
+- **Nota elegida:** **`NOTA-006`** (`PAC-306`, mujer de 70 años con DM2 diagnosticada en *noviembre de 2024*, HbA1c `7,8 %`, VFG `75 mL/min`, no usa insulina). En nuestra evaluación comparativa, el LLM rápido (`qwen/qwen3.7-flash`) la descartó erróneamente como `no_candidato` (error crítico `CA1`) por un sesgo temporal al interpretar *"noviembre de 2024"* frente a la fecha de referencia `2026-12-16` — y en `NOTA-019`, `gpt-4o-mini` asumió ausencia de insulina cuando la nota simplemente omitía el dato (`sin_info`).
+- **Por qué la decisión siempre debe ser humana:** Incluso cuando un modelo alcanza métricas altas en notas sintéticas, el lenguaje clínico real tiene omisiones, matices temporales, diagnósticos en evolución y factores humanos (consentimiento informado, adherencia, preferencias del paciente y comorbilidades no escritas en la nota) que ningún sistema automático puede ni debe juzgar. El rol de **Cristi** es **ahorrar tiempo de búsqueda, transparentar la evidencia exacta y alertar al médico**, nunca reemplazar el criterio clínico ni la conversación con el paciente.

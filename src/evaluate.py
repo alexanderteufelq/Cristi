@@ -20,8 +20,9 @@ from typing import Callable, Dict, List, Optional, Tuple
 
 from src.anonymizer import detectar_pii_residual
 from src.baseline import evaluar_nota_baseline
-from src.extractors.drex_extractor import crear_extractor_drex
+from src.config import cargar_config_modelos
 from src.extractors.llm_extractor import crear_extractor_chatgpt, crear_extractor_qwen
+from src.extractors.mammoth_extractor import crear_extractor_mammoth
 from src.rules import CRITERIOS_TODOS, verificar_cita_literal
 
 
@@ -448,8 +449,9 @@ def evaluar_modelo(spec: ModelSpec, split: str = "full30") -> Dict[str, object]:
     return report
 
 
-def get_model_spec(name: str) -> ModelSpec:
-    """Devuelve el ModelSpec solicitado (instanciación perezosa para no exigir API keys al importar)."""
+def get_model_spec(name: str, model_id: Optional[str] = None) -> ModelSpec:
+    """Devuelve el ModelSpec solicitado leyendo config/models.json."""
+    cfg_all = cargar_config_modelos()
     if name == "baseline":
         return ModelSpec(
             name="baseline",
@@ -458,34 +460,47 @@ def get_model_spec(name: str) -> ModelSpec:
             cost_per_note_usd=0.0,
         )
     if name == "qwen":
-        ext = crear_extractor_qwen()
+        cfg = cfg_all.get("qwen", {})
+        ext = crear_extractor_qwen(model_id=model_id)
         is_local = "localhost" in ext.base_url or "127.0.0.1" in ext.base_url
         return ModelSpec(
             name="qwen",
             eval_fn=ext.evaluar_nota,
-            sovereignty_pts=5.0,  # Apache 2.0: desplegable libremente en UC CHRISTUS
-            cost_per_note_usd=0.0 if is_local else 0.0002,
+            sovereignty_pts=float(cfg.get("sovereignty_pts", 5.0)),
+            cost_per_note_usd=0.0 if is_local else float(cfg.get("default_cost_per_note_usd", 0.0002)),
         )
-    if name == "drex":
-        ext = crear_extractor_drex()
+    if name == "mammoth":
+        cfg = cfg_all.get("mammoth", {})
+        ext = crear_extractor_mammoth()
         return ModelSpec(
-            name="drex",
+            name="mammoth",
             eval_fn=ext.evaluar_nota,
-            sovereignty_pts=2.0,  # Nace.AI Open RAIL-M Modified: tope USD $1M (requiere licencia empresarial)
-            cost_per_note_usd=0.0003,
+            sovereignty_pts=float(cfg.get("sovereignty_pts", 5.0)),
+            cost_per_note_usd=float(cfg.get("default_cost_per_note_usd", 0.00005)),
         )
-    if name == "chatgpt":
-        ext = crear_extractor_chatgpt()
+    if name == "chatgpt" or name.startswith("chatgpt_"):
+        profile = "chatgpt_4o_mini" if name == "chatgpt" else name
+        cfg = cfg_all.get(profile, {})
+        ext = crear_extractor_chatgpt(profile=profile, model_id=model_id)
         return ModelSpec(
-            name="chatgpt",
+            name=profile,
             eval_fn=ext.evaluar_nota,
-            sovereignty_pts=0.0,  # Propietario (OpenAI)
-            cost_per_note_usd=0.0004,
+            sovereignty_pts=float(cfg.get("sovereignty_pts", 0.0)),
+            cost_per_note_usd=float(cfg.get("default_cost_per_note_usd", 0.0004)),
         )
     raise ValueError(f"Modelo desconocido: {name}")
 
 
-MODEL_CHOICES = ("baseline", "qwen", "drex", "chatgpt")
+MODEL_CHOICES = (
+    "baseline",
+    "qwen",
+    "mammoth",
+    "chatgpt",
+    "chatgpt_6_luna",
+    "chatgpt_4o_mini",
+    "chatgpt_4_1_mini",
+    "chatgpt_4o",
+)
 
 
 def imprimir_resumen(report: Dict[str, object]) -> None:
@@ -521,10 +536,11 @@ def imprimir_resumen(report: Dict[str, object]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluador de Cristi (pauta 100 pts + CA1–CA6).")
     parser.add_argument("--model", default="baseline", choices=MODEL_CHOICES)
+    parser.add_argument("--model-id", default=None, help="Sobrescribe el model_id de config/models.json.")
     parser.add_argument("--split", default="full30", choices=["dev", "test_holdout", "full30"])
     args = parser.parse_args()
 
-    report = evaluar_modelo(get_model_spec(args.model), split=args.split)
+    report = evaluar_modelo(get_model_spec(args.model, model_id=args.model_id), split=args.split)
     imprimir_resumen(report)
 
 

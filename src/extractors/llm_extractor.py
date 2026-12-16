@@ -12,11 +12,12 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from typing import Callable, Dict, Optional
 
 import requests
 
-from src.config import env_str
+from src.config import cargar_config_modelos, env_str
 from src.extractors.common import (
     aplicar_guardias_deterministas,
     construir_salida_estandar,
@@ -62,12 +63,17 @@ REGLAS CRÍTICAS:
 
 # Tarifas referenciales por millón de tokens (USD) para estimar costo si la API no devuelve costo directo
 PRECIOS_POR_M_TOKENS = {
-    "qwen/qwen-2.5-32b-instruct": (0.18, 0.18),
-    "qwen/qwen3-32b": (0.20, 0.40),
+    "qwen/qwen3.7-flash": (0.03, 0.13),
+    "qwen/qwen3.5-35b-a3b": (0.065, 0.75),
+    "qwen/qwen3.8-27b": (0.035, 1.50),
+    "qwen/qwen3.5-27b": (0.26, 2.60),
+    "openai/gpt-6-luna": (0.10, 0.50),
+    "gpt-6-luna": (0.10, 0.50),
     "gpt-4o-mini": (0.15, 0.60),
     "openai/gpt-4o-mini": (0.15, 0.60),
     "gpt-4.1-mini": (0.40, 1.60),
     "openai/gpt-4.1-mini": (0.40, 1.60),
+    "gpt-4o": (2.50, 10.00),
 }
 
 
@@ -114,11 +120,19 @@ def _llamar_chat_completions(
         ],
         "response_format": {"type": "json_object"},
     }
+    if "openrouter.ai" in base_url and model.startswith("qwen/"):
+        payload["reasoning"] = {"enabled": False}
 
     url = base_url.rstrip("/") + "/chat/completions"
-    resp = requests.post(url, headers=headers, json=payload, timeout=timeout)
-    resp.raise_for_status()
-    return resp.json()
+    for intento in range(4):
+        resp = requests.post(url, headers=headers, json=payload, timeout=timeout)
+        if resp.status_code == 429 and intento < 3:
+            time.sleep(5 * (intento + 1))
+            continue
+        if not resp.ok:
+            raise RuntimeError(f"HTTP {resp.status_code} en {url} (model={model}): {resp.text[:500]}")
+        return resp.json()
+    raise RuntimeError(f"HTTP 429 persistente en {url} (model={model})")
 
 
 class LLMExtractor:
@@ -201,7 +215,10 @@ class LLMExtractor:
         usage = raw_resp.get("usage", {})
         p_tok = int(usage.get("prompt_tokens", 0)) if isinstance(usage, dict) else 0
         c_tok = int(usage.get("completion_tokens", 0)) if isinstance(usage, dict) else 0
-        costo = _estimar_costo_usd(self.model, p_tok, c_tok, self.base_url)
+        if isinstance(usage, dict) and usage.get("cost") is not None:
+            costo = round(float(usage["cost"]), 6)
+        else:
+            costo = _estimar_costo_usd(self.model, p_tok, c_tok, self.base_url)
 
         return construir_salida_estandar(
             nota_row=nota_row,
@@ -216,11 +233,13 @@ class LLMExtractor:
 
 
 def crear_extractor_qwen(
+    model_id: Optional[str] = None,
     http_client: Optional[Callable[..., Dict[str, object]]] = None,
 ) -> LLMExtractor:
-    """Crea el extractor de Qwen (OpenRouter por defecto, o Ollama/vLLM local)."""
-    base_url = env_str("QWEN_BASE_URL", "https://openrouter.ai/api/v1")
-    model = env_str("QWEN_MODEL", "qwen/qwen-2.5-32b-instruct")
+    """Crea el extractor de Qwen leyendo config/models.json (y API key desde .env)."""
+    cfg = cargar_config_modelos().get("qwen", {})
+    base_url = env_str("QWEN_BASE_URL", str(cfg.get("base_url", "https://openrouter.ai/api/v1")))
+    model = model_id or str(cfg.get("model_id", "qwen/qwen-2.5-32b-instruct"))
     api_key = env_str("OPENROUTER_API_KEY", "")
     return LLMExtractor(
         nombre="qwen",
@@ -232,24 +251,29 @@ def crear_extractor_qwen(
 
 
 def crear_extractor_chatgpt(
+    profile: str = "chatgpt_4o_mini",
+    model_id: Optional[str] = None,
     http_client: Optional[Callable[..., Dict[str, object]]] = None,
 ) -> LLMExtractor:
-    """Crea el extractor de ChatGPT (usa OPENAI_API_KEY directo o cae a OpenRouter)."""
+    """Crea el extractor de ChatGPT para cualquier perfil definido en config/models.json."""
+    cfg = cargar_config_modelos().get(profile, {})
     openai_key = env_str("OPENAI_API_KEY", "")
     openrouter_key = env_str("OPENROUTER_API_KEY", "")
-    if openai_key:
-        base_url = "https://api.openai.com/v1"
-        model = env_str("CHATGPT_MODEL", "gpt-4o-mini")
-        api_key = openai_key
-    else:
-        base_url = "https://openrouter.ai/api/v1"
-        model = env_str("CHATGPT_MODEL", "openai/gpt-4o-mini")
+
+    if cfg.get("provider") == "openrouter" or not openai_key:
+        base_url = str(cfg.get("base_url", "https://openrouter.ai/api/v1"))
+        default_or = str(cfg.get("openrouter_model_id", f"openai/{cfg.get('model_id', 'gpt-4o-mini')}"))
+        model = model_id or default_or
         if "/" not in model:
             model = f"openai/{model}"
         api_key = openrouter_key
+    else:
+        base_url = "https://api.openai.com/v1"
+        model = model_id or str(cfg.get("model_id", "gpt-4o-mini"))
+        api_key = openai_key
 
     return LLMExtractor(
-        nombre="chatgpt",
+        nombre=profile,
         base_url=base_url,
         api_key=api_key,
         model=model,

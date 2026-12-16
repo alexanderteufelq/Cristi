@@ -1,0 +1,3139 @@
+[
+  {
+    "nota_id": "NOTA-001",
+    "paciente_id": "PAC-301",
+    "medico_id": "MED-05",
+    "codigo_cie10": "E11",
+    "resultado": "candidato",
+    "criterios": {
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente hombre de 71 años."
+      },
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente hombre de 71 años.",
+        "confianza": 0.9955
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en enero de 2019, hipertensión arterial.",
+        "confianza": 0.9963
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 7,6 %, colesterol LDL 86 mg/dL.",
+        "confianza": 0.983
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,2 mg/dL, VFG estimada 91 mL/min.",
+        "confianza": 0.9765
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.9943
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9959
+      }
+    },
+    "aviso_medico": "PAC-301: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 27,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4125,
+      "costo_usd": 0.000412,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-002",
+    "paciente_id": "PAC-302",
+    "medico_id": "MED-01",
+    "codigo_cie10": "E11",
+    "resultado": "candidato",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 59 años.",
+        "confianza": 0.9982
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en noviembre de 2023, hipertensión arterial.",
+        "confianza": 0.9935
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 8,6 %, colesterol LDL 134 mg/dL.",
+        "confianza": 0.9982
+      },
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente mujer de 59 años."
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 0,7 mg/dL, VFG estimada 80 mL/min.",
+        "confianza": 0.9923
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.9977
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "Participó en un estudio que terminó en enero de 2025.",
+        "confianza": 0.977
+      }
+    },
+    "aviso_medico": "PAC-302: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 27,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4709,
+      "costo_usd": 0.000471,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-003",
+    "paciente_id": "PAC-303",
+    "medico_id": "MED-04",
+    "codigo_cie10": "E11",
+    "resultado": "candidato",
+    "criterios": {
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente hombre de 50 años."
+      },
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente hombre de 50 años.",
+        "confianza": 0.9975
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en abril de 2019, hipertensión arterial.",
+        "confianza": 0.9991
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 9,1 %, colesterol LDL 104 mg/dL.",
+        "confianza": 0.9961
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,1 mg/dL, VFG estimada 93 mL/min.",
+        "confianza": 0.9938
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.9974
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9957
+      }
+    },
+    "aviso_medico": "PAC-303: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 27,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4153,
+      "costo_usd": 0.000415,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-004",
+    "paciente_id": "PAC-304",
+    "medico_id": "MED-06",
+    "codigo_cie10": null,
+    "resultado": "no_candidato",
+    "criterios": {
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente hombre de 49 años."
+      },
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente hombre de 49 años.",
+        "confianza": 0.9978
+      },
+      "diagnostico": {
+        "estado": "no_cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en octubre de 2026, hipertensión arterial.",
+        "confianza": 0.9925
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 8,6 %, colesterol LDL 102 mg/dL.",
+        "confianza": 0.9965
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,0 mg/dL, VFG estimada 90 mL/min.",
+        "confianza": 0.9851
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.9978
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9942
+      }
+    },
+    "aviso_medico": null,
+    "aviso_palabras": 0,
+    "estado_medico": "no_aplica",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4139,
+      "costo_usd": 0.000414,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-005",
+    "paciente_id": "PAC-305",
+    "medico_id": "MED-05",
+    "codigo_cie10": "E11",
+    "resultado": "no_candidato",
+    "criterios": {
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente hombre de 58 años."
+      },
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente hombre de 58 años.",
+        "confianza": 0.9991
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en abril de 2018, hipertensión arterial.",
+        "confianza": 0.9994
+      },
+      "hba1c": {
+        "estado": "no_cumple",
+        "evidencia": "Exámenes recientes: HbA1c 10,8 %, colesterol LDL 139 mg/dL.",
+        "confianza": 0.9968
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 0,9 mg/dL, VFG estimada 71 mL/min.",
+        "confianza": 0.9871
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "No usa insulina.",
+        "confianza": 0.999
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9978
+      }
+    },
+    "aviso_medico": null,
+    "aviso_palabras": 0,
+    "estado_medico": "no_aplica",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4160,
+      "costo_usd": 0.000416,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-006",
+    "paciente_id": "PAC-306",
+    "medico_id": "MED-03",
+    "codigo_cie10": "E11",
+    "resultado": "candidato",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 70 años.",
+        "confianza": 0.997
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en noviembre de 2024, hipertensión arterial.",
+        "confianza": 0.9919
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 7,8 %, colesterol LDL 135 mg/dL.",
+        "confianza": 0.9933
+      },
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente mujer de 70 años."
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,2 mg/dL, VFG estimada 75 mL/min.",
+        "confianza": 0.9774
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "No usa insulina.",
+        "confianza": 0.9943
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9945
+      }
+    },
+    "aviso_medico": "PAC-306: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 27,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4701,
+      "costo_usd": 0.00047,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-007",
+    "paciente_id": "PAC-307",
+    "medico_id": "MED-02",
+    "codigo_cie10": "E11",
+    "resultado": "candidato",
+    "criterios": {
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente hombre de 57 años."
+      },
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente hombre de 57 años.",
+        "confianza": 0.999
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en noviembre de 2021, hipertensión arterial.",
+        "confianza": 0.998
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 9,0 %, colesterol LDL 106 mg/dL.",
+        "confianza": 0.9986
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,2 mg/dL, VFG estimada 73 mL/min.",
+        "confianza": 0.9908
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "No usa insulina.",
+        "confianza": 0.9985
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "Participó en un estudio que terminó en enero de 2025.",
+        "confianza": 0.9882
+      }
+    },
+    "aviso_medico": "PAC-307: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 27,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4216,
+      "costo_usd": 0.000422,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-008",
+    "paciente_id": "PAC-308",
+    "medico_id": "MED-02",
+    "codigo_cie10": "E11",
+    "resultado": "no_candidato",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 53 años.",
+        "confianza": 0.9985
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en mayo de 2023, hipertensión arterial.",
+        "confianza": 0.9934
+      },
+      "hba1c": {
+        "estado": "no_cumple",
+        "evidencia": "Exámenes recientes: HbA1c 11,6 %, colesterol LDL 96 mg/dL.",
+        "confianza": 0.9979
+      },
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente mujer de 53 años."
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,2 mg/dL, VFG estimada 96 mL/min.",
+        "confianza": 0.9869
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.9987
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9967
+      }
+    },
+    "aviso_medico": null,
+    "aviso_palabras": 0,
+    "estado_medico": "no_aplica",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4693,
+      "costo_usd": 0.000469,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-009",
+    "paciente_id": "PAC-309",
+    "medico_id": "MED-03",
+    "codigo_cie10": "E11",
+    "resultado": "no_candidato",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 71 años.",
+        "confianza": 0.9904
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en septiembre de 2018, hipertensión arterial.",
+        "confianza": 0.9941
+      },
+      "hba1c": {
+        "estado": "no_cumple",
+        "evidencia": "Exámenes recientes: HbA1c 6,8 %, colesterol LDL 96 mg/dL.",
+        "confianza": 0.9832
+      },
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente mujer de 71 años."
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 0,7 mg/dL, VFG estimada 69 mL/min.",
+        "confianza": 0.9772
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.987
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9912
+      }
+    },
+    "aviso_medico": null,
+    "aviso_palabras": 0,
+    "estado_medico": "no_aplica",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 5062,
+      "costo_usd": 0.000506,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-010",
+    "paciente_id": "PAC-310",
+    "medico_id": "MED-05",
+    "codigo_cie10": "E11",
+    "resultado": "candidato",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 67 años.",
+        "confianza": 0.9953
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en julio de 2023, hipertensión arterial.",
+        "confianza": 0.973
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 8,2 %, colesterol LDL 123 mg/dL.",
+        "confianza": 0.9924
+      },
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente mujer de 67 años."
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,1 mg/dL, VFG estimada 90 mL/min.",
+        "confianza": 0.9797
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.995
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9939
+      }
+    },
+    "aviso_medico": "PAC-310: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 27,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4709,
+      "costo_usd": 0.000471,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-011",
+    "paciente_id": "PAC-311",
+    "medico_id": "MED-03",
+    "codigo_cie10": "E11",
+    "resultado": "candidato",
+    "criterios": {
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente hombre de 45 años."
+      },
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente hombre de 45 años.",
+        "confianza": 0.9953
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en julio de 2023, hipertensión arterial.",
+        "confianza": 0.9797
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 9,0 %, colesterol LDL 115 mg/dL.",
+        "confianza": 0.9881
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,2 mg/dL, VFG estimada 102 mL/min.",
+        "confianza": 0.9764
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.9948
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9959
+      }
+    },
+    "aviso_medico": "PAC-311: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 27,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4153,
+      "costo_usd": 0.000415,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-012",
+    "paciente_id": "PAC-312",
+    "medico_id": "MED-05",
+    "codigo_cie10": "E11",
+    "resultado": "no_candidato",
+    "criterios": {
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente hombre de 53 años."
+      },
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente hombre de 53 años.",
+        "confianza": 0.9846
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en febrero de 2021, hipertensión arterial.",
+        "confianza": 0.9874
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 9,1 %, colesterol LDL 123 mg/dL.",
+        "confianza": 0.9851
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,2 mg/dL, VFG estimada 68 mL/min.",
+        "confianza": 0.9704
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.9911
+      },
+      "otro_estudio": {
+        "estado": "cumple",
+        "evidencia": "Participa actualmente en el estudio ABC-82.",
+        "confianza": 0.9886
+      }
+    },
+    "aviso_medico": null,
+    "aviso_palabras": 0,
+    "estado_medico": "no_aplica",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4160,
+      "costo_usd": 0.000416,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-013",
+    "paciente_id": "PAC-313",
+    "medico_id": "MED-03",
+    "codigo_cie10": "E11",
+    "resultado": "revisar",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 46 años.",
+        "confianza": 0.9974
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en noviembre de 2019, hipertensión arterial.",
+        "confianza": 0.9982
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 7,8 %, colesterol LDL 92 mg/dL.",
+        "confianza": 0.9913
+      },
+      "embarazo": {
+        "estado": "no_cumple",
+        "evidencia": "Test de embarazo negativo.",
+        "confianza": 0.981
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,1 mg/dL, VFG estimada 72 mL/min.",
+        "confianza": 0.9865
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.9956
+      },
+      "otro_estudio": {
+        "estado": "sin_info",
+        "evidencia": null,
+        "confianza": 0.9902
+      }
+    },
+    "aviso_medico": "PAC-313: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: embarazo, IR grave (VFG<30), insulina. Falta verificar: otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 30,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4645,
+      "costo_usd": 0.000465,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-014",
+    "paciente_id": "PAC-314",
+    "medico_id": "MED-03",
+    "codigo_cie10": null,
+    "resultado": "no_candidato",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 66 años.",
+        "confianza": 0.9984
+      },
+      "diagnostico": {
+        "estado": "no_cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 1 desde 2009, hipertensión arterial.",
+        "confianza": 0.9907
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 7,6 %, colesterol LDL 106 mg/dL.",
+        "confianza": 0.9871
+      },
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente mujer de 66 años."
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 0,7 mg/dL, VFG estimada 58 mL/min.",
+        "confianza": 0.9878
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.998
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9953
+      }
+    },
+    "aviso_medico": null,
+    "aviso_palabras": 0,
+    "estado_medico": "no_aplica",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4661,
+      "costo_usd": 0.000466,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-015",
+    "paciente_id": "PAC-315",
+    "medico_id": "MED-05",
+    "codigo_cie10": "E11",
+    "resultado": "revisar",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 70 años.",
+        "confianza": 0.997
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en agosto de 2024, hipertensión arterial.",
+        "confianza": 0.9805
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 7,8 %, colesterol LDL 89 mg/dL.",
+        "confianza": 0.9945
+      },
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente mujer de 70 años."
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,0 mg/dL, VFG estimada 63 mL/min.",
+        "confianza": 0.9848
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "No usa insulina.",
+        "confianza": 0.9963
+      },
+      "otro_estudio": {
+        "estado": "sin_info",
+        "evidencia": null,
+        "confianza": 0.9908
+      }
+    },
+    "aviso_medico": "PAC-315: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina. Falta verificar: otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 29,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4942,
+      "costo_usd": 0.000494,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-016",
+    "paciente_id": "PAC-316",
+    "medico_id": "MED-02",
+    "codigo_cie10": "E11",
+    "resultado": "no_candidato",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 42 años.",
+        "confianza": 0.9681
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en febrero de 2023, hipertensión arterial.",
+        "confianza": 0.9489
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 8,9 %, colesterol LDL 131 mg/dL.",
+        "confianza": 0.9751
+      },
+      "embarazo": {
+        "estado": "no_cumple",
+        "evidencia": "Test de embarazo negativo.",
+        "confianza": 0.9415
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,1 mg/dL, VFG estimada 65 mL/min.",
+        "confianza": 0.9604
+      },
+      "insulina": {
+        "estado": "cumple",
+        "evidencia": "Medicamentos: metformina 850 mg cada 12 horas, insulina glargina 20 UI cada noche, losartán 50 mg diarios.",
+        "confianza": 0.9889
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9756
+      }
+    },
+    "aviso_medico": null,
+    "aviso_palabras": 0,
+    "estado_medico": "no_aplica",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 5070,
+      "costo_usd": 0.000507,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-017",
+    "paciente_id": "PAC-317",
+    "medico_id": "MED-01",
+    "codigo_cie10": "E11",
+    "resultado": "revisar",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 42 años.",
+        "confianza": 0.9988
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en noviembre de 2022, hipertensión arterial.",
+        "confianza": 0.9948
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 7,9 %, colesterol LDL 140 mg/dL.",
+        "confianza": 0.9963
+      },
+      "embarazo": {
+        "estado": "sin_info",
+        "evidencia": null,
+        "confianza": 0.9896
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,0 mg/dL, VFG estimada 56 mL/min.",
+        "confianza": 0.9771
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.9966
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9967
+      }
+    },
+    "aviso_medico": "PAC-317: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Falta verificar: embarazo. Decisión sujeta al médico.",
+    "aviso_palabras": 30,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4701,
+      "costo_usd": 0.00047,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-018",
+    "paciente_id": "PAC-318",
+    "medico_id": "MED-02",
+    "codigo_cie10": "E11",
+    "resultado": "no_candidato",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 64 años.",
+        "confianza": 0.9965
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en mayo de 2024, hipertensión arterial.",
+        "confianza": 0.9842
+      },
+      "hba1c": {
+        "estado": "no_cumple",
+        "evidencia": "Exámenes recientes: HbA1c 6,1 %, colesterol LDL 140 mg/dL.",
+        "confianza": 0.9921
+      },
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente mujer de 64 años."
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 0,9 mg/dL, VFG estimada 85 mL/min.",
+        "confianza": 0.9814
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "No usa insulina.",
+        "confianza": 0.9929
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9958
+      }
+    },
+    "aviso_medico": null,
+    "aviso_palabras": 0,
+    "estado_medico": "no_aplica",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4733,
+      "costo_usd": 0.000473,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-019",
+    "paciente_id": "PAC-319",
+    "medico_id": "MED-05",
+    "codigo_cie10": "E11",
+    "resultado": "revisar",
+    "criterios": {
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente hombre de 63 años."
+      },
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente hombre de 63 años.",
+        "confianza": 0.9933
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en noviembre de 2019, hipertensión arterial.",
+        "confianza": 0.9946
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 7,6 %, colesterol LDL 96 mg/dL.",
+        "confianza": 0.9592
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,0 mg/dL, VFG estimada 98 mL/min.",
+        "confianza": 0.9714
+      },
+      "insulina": {
+        "estado": "sin_info",
+        "evidencia": null,
+        "confianza": 0.9654
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9868
+      }
+    },
+    "aviso_medico": "PAC-319: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), otro estudio (6m). Falta verificar: insulina. Decisión sujeta al médico.",
+    "aviso_palabras": 29,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 3822,
+      "costo_usd": 0.000382,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-020",
+    "paciente_id": "PAC-320",
+    "medico_id": "MED-01",
+    "codigo_cie10": null,
+    "resultado": "no_candidato",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 47 años.",
+        "confianza": 0.9991
+      },
+      "diagnostico": {
+        "estado": "no_cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en septiembre de 2026, hipertensión arterial.",
+        "confianza": 0.9944
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 9,0 %, colesterol LDL 96 mg/dL.",
+        "confianza": 0.9972
+      },
+      "embarazo": {
+        "estado": "no_cumple",
+        "evidencia": "Test de embarazo negativo.",
+        "confianza": 0.9948
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 0,9 mg/dL, VFG estimada 107 mL/min.",
+        "confianza": 0.9935
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.9988
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9976
+      }
+    },
+    "aviso_medico": null,
+    "aviso_palabras": 0,
+    "estado_medico": "no_aplica",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4878,
+      "costo_usd": 0.000488,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-021",
+    "paciente_id": "PAC-321",
+    "medico_id": "MED-05",
+    "codigo_cie10": "E11",
+    "resultado": "no_candidato",
+    "criterios": {
+      "edad": {
+        "estado": "no_cumple",
+        "evidencia": "Paciente mujer de 31 años.",
+        "confianza": 0.9912
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en abril de 2018, hipertensión arterial.",
+        "confianza": 0.9987
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 9,1 %, colesterol LDL 129 mg/dL.",
+        "confianza": 0.9982
+      },
+      "embarazo": {
+        "estado": "no_cumple",
+        "evidencia": "Test de embarazo negativo.",
+        "confianza": 0.9909
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,0 mg/dL, VFG estimada 65 mL/min.",
+        "confianza": 0.988
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.9975
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9978
+      }
+    },
+    "aviso_medico": null,
+    "aviso_palabras": 0,
+    "estado_medico": "no_aplica",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4894,
+      "costo_usd": 0.000489,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-022",
+    "paciente_id": "PAC-322",
+    "medico_id": "MED-02",
+    "codigo_cie10": "E11",
+    "resultado": "candidato",
+    "criterios": {
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente hombre de 56 años."
+      },
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente hombre de 56 años.",
+        "confianza": 0.9968
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en abril de 2024, hipertensión arterial.",
+        "confianza": 0.9811
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 8,9 %, colesterol LDL 119 mg/dL.",
+        "confianza": 0.9969
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,3 mg/dL, VFG estimada 68 mL/min.",
+        "confianza": 0.979
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.9953
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9972
+      }
+    },
+    "aviso_medico": "PAC-322: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 27,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4139,
+      "costo_usd": 0.000414,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-023",
+    "paciente_id": "PAC-323",
+    "medico_id": "MED-03",
+    "codigo_cie10": "E11",
+    "resultado": "candidato",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 50 años.",
+        "confianza": 0.999
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en septiembre de 2021, hipertensión arterial.",
+        "confianza": 0.9979
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 9,5 %, colesterol LDL 115 mg/dL.",
+        "confianza": 0.9988
+      },
+      "embarazo": {
+        "estado": "no_cumple",
+        "evidencia": "Test de embarazo negativo.",
+        "confianza": 0.9968
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 0,8 mg/dL, VFG estimada 99 mL/min.",
+        "confianza": 0.9928
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.9988
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "Participó en un estudio que terminó en enero de 2025.",
+        "confianza": 0.9941
+      }
+    },
+    "aviso_medico": "PAC-323: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: embarazo, IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 28,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4942,
+      "costo_usd": 0.000494,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-024",
+    "paciente_id": "PAC-324",
+    "medico_id": "MED-01",
+    "codigo_cie10": null,
+    "resultado": "revisar",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 67 años.",
+        "confianza": 0.997
+      },
+      "diagnostico": {
+        "estado": "sin_info",
+        "evidencia": null,
+        "confianza": 0.8546
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 8,8 %, colesterol LDL 87 mg/dL.",
+        "confianza": 0.9948
+      },
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente mujer de 67 años."
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,1 mg/dL, VFG estimada 91 mL/min.",
+        "confianza": 0.9898
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.9964
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9931
+      }
+    },
+    "aviso_medico": "PAC-324: requiere revisión para EST-01. Cumple: edad (40-75), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Falta verificar: DM2 ≥1 año (E11). Decisión sujeta al médico.",
+    "aviso_palabras": 28,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4645,
+      "costo_usd": 0.000465,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-025",
+    "paciente_id": "PAC-325",
+    "medico_id": "MED-06",
+    "codigo_cie10": "E11",
+    "resultado": "revisar",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 74 años.",
+        "confianza": 0.9976
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en octubre de 2020, hipertensión arterial.",
+        "confianza": 0.9971
+      },
+      "hba1c": {
+        "estado": "sin_info",
+        "evidencia": null,
+        "confianza": 0.999
+      },
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente mujer de 74 años."
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 0,9 mg/dL, VFG estimada 77 mL/min.",
+        "confianza": 0.9893
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.9982
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.997
+      }
+    },
+    "aviso_medico": "PAC-325: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Falta verificar: HbA1c (7,5-10%). Decisión sujeta al médico.",
+    "aviso_palabras": 29,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4733,
+      "costo_usd": 0.000473,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-026",
+    "paciente_id": "PAC-326",
+    "medico_id": "MED-03",
+    "codigo_cie10": "E11",
+    "resultado": "no_candidato",
+    "criterios": {
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente hombre de 62 años."
+      },
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente hombre de 62 años.",
+        "confianza": 0.9867
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en septiembre de 2019, hipertensión arterial.",
+        "confianza": 0.992
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 8,5 %, colesterol LDL 140 mg/dL.",
+        "confianza": 0.9776
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,1 mg/dL, VFG estimada 100 mL/min.",
+        "confianza": 0.9799
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.9877
+      },
+      "otro_estudio": {
+        "estado": "cumple",
+        "evidencia": "Participa actualmente en el estudio ABC-45.",
+        "confianza": 0.988
+      }
+    },
+    "aviso_medico": null,
+    "aviso_palabras": 0,
+    "estado_medico": "no_aplica",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4174,
+      "costo_usd": 0.000417,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-027",
+    "paciente_id": "PAC-327",
+    "medico_id": "MED-04",
+    "codigo_cie10": "E11",
+    "resultado": "no_candidato",
+    "criterios": {
+      "edad": {
+        "estado": "no_cumple",
+        "evidencia": "Paciente mujer de 32 años.",
+        "confianza": 0.9962
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en diciembre de 2021, hipertensión arterial.",
+        "confianza": 0.9957
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 8,7 %, colesterol LDL 132 mg/dL.",
+        "confianza": 0.9987
+      },
+      "embarazo": {
+        "estado": "cumple",
+        "evidencia": "Cursa embarazo de 13 semanas.",
+        "confianza": 0.9993
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 0,9 mg/dL, VFG estimada 64 mL/min.",
+        "confianza": 0.9911
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.9979
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9988
+      }
+    },
+    "aviso_medico": null,
+    "aviso_palabras": 0,
+    "estado_medico": "no_aplica",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4958,
+      "costo_usd": 0.000496,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-028",
+    "paciente_id": "PAC-328",
+    "medico_id": "MED-02",
+    "codigo_cie10": "E11",
+    "resultado": "no_candidato",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 50 años.",
+        "confianza": 0.9987
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en septiembre de 2019, hipertensión arterial.",
+        "confianza": 0.9987
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 7,9 %, colesterol LDL 122 mg/dL.",
+        "confianza": 0.9973
+      },
+      "embarazo": {
+        "estado": "no_cumple",
+        "evidencia": "Test de embarazo negativo.",
+        "confianza": 0.9942
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,1 mg/dL, VFG estimada 73 mL/min.",
+        "confianza": 0.9888
+      },
+      "insulina": {
+        "estado": "cumple",
+        "evidencia": "Medicamentos: metformina 850 mg cada 12 horas, insulina glargina 20 UI cada noche, losartán 50 mg diarios.",
+        "confianza": 0.9994
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9973
+      }
+    },
+    "aviso_medico": null,
+    "aviso_palabras": 0,
+    "estado_medico": "no_aplica",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4733,
+      "costo_usd": 0.000473,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-029",
+    "paciente_id": "PAC-329",
+    "medico_id": "MED-01",
+    "codigo_cie10": "E11",
+    "resultado": "candidato",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 43 años.",
+        "confianza": 0.9976
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en septiembre de 2019, hipertensión arterial.",
+        "confianza": 0.9979
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 8,3 %, colesterol LDL 109 mg/dL.",
+        "confianza": 0.9935
+      },
+      "embarazo": {
+        "estado": "no_cumple",
+        "evidencia": "Test de embarazo negativo.",
+        "confianza": 0.9936
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 0,8 mg/dL, VFG estimada 108 mL/min.",
+        "confianza": 0.9922
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "No usa insulina.",
+        "confianza": 0.9968
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9957
+      }
+    },
+    "aviso_medico": "PAC-329: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: embarazo, IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 28,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4950,
+      "costo_usd": 0.000495,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-030",
+    "paciente_id": "PAC-330",
+    "medico_id": "MED-05",
+    "codigo_cie10": "E11",
+    "resultado": "no_candidato",
+    "criterios": {
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente hombre de 51 años."
+      },
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente hombre de 51 años.",
+        "confianza": 0.989
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en junio de 2019, hipertensión arterial.",
+        "confianza": 0.9948
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 9,2 %, colesterol LDL 128 mg/dL.",
+        "confianza": 0.9883
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,1 mg/dL, VFG estimada 102 mL/min.",
+        "confianza": 0.9719
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.993
+      },
+      "otro_estudio": {
+        "estado": "cumple",
+        "evidencia": "Participa actualmente en el estudio ABC-75.",
+        "confianza": 0.9822
+      }
+    },
+    "aviso_medico": null,
+    "aviso_palabras": 0,
+    "estado_medico": "no_aplica",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4449,
+      "costo_usd": 0.000445,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-031",
+    "paciente_id": "PAC-331",
+    "medico_id": "MED-06",
+    "codigo_cie10": "E11",
+    "resultado": "candidato",
+    "criterios": {
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente hombre de 48 años."
+      },
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente hombre de 48 años.",
+        "confianza": 0.9973
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en noviembre de 2024, hipertensión arterial.",
+        "confianza": 0.9895
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 9,8 %, colesterol LDL 113 mg/dL.",
+        "confianza": 0.9958
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 0,8 mg/dL, VFG estimada 73 mL/min.",
+        "confianza": 0.9903
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.998
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9962
+      }
+    },
+    "aviso_medico": "PAC-331: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 27,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4153,
+      "costo_usd": 0.000415,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-032",
+    "paciente_id": "PAC-332",
+    "medico_id": "MED-01",
+    "codigo_cie10": "E11",
+    "resultado": "candidato",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 43 años.",
+        "confianza": 0.9979
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en enero de 2024, hipertensión arterial.",
+        "confianza": 0.9845
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 9,7 %, colesterol LDL 100 mg/dL.",
+        "confianza": 0.9933
+      },
+      "embarazo": {
+        "estado": "no_cumple",
+        "evidencia": "Test de embarazo negativo.",
+        "confianza": 0.9845
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,3 mg/dL, VFG estimada 67 mL/min.",
+        "confianza": 0.9831
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.9959
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9973
+      }
+    },
+    "aviso_medico": "PAC-332: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: embarazo, IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 28,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4910,
+      "costo_usd": 0.000491,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-033",
+    "paciente_id": "PAC-333",
+    "medico_id": "MED-01",
+    "codigo_cie10": null,
+    "resultado": "no_candidato",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 73 años.",
+        "confianza": 0.9966
+      },
+      "diagnostico": {
+        "estado": "no_cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 1 desde 1995, hipertensión arterial.",
+        "confianza": 0.9885
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 8,7 %, colesterol LDL 106 mg/dL.",
+        "confianza": 0.9968
+      },
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente mujer de 73 años."
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 0,8 mg/dL, VFG estimada 87 mL/min.",
+        "confianza": 0.9917
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "No usa insulina.",
+        "confianza": 0.9973
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9963
+      }
+    },
+    "aviso_medico": null,
+    "aviso_palabras": 0,
+    "estado_medico": "no_aplica",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4669,
+      "costo_usd": 0.000467,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-034",
+    "paciente_id": "PAC-334",
+    "medico_id": "MED-03",
+    "codigo_cie10": "E11",
+    "resultado": "no_candidato",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 66 años.",
+        "confianza": 0.9951
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en julio de 2021, hipertensión arterial.",
+        "confianza": 0.9909
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 9,2 %, colesterol LDL 107 mg/dL.",
+        "confianza": 0.9919
+      },
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente mujer de 66 años."
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,2 mg/dL, VFG estimada 70 mL/min.",
+        "confianza": 0.9637
+      },
+      "insulina": {
+        "estado": "cumple",
+        "evidencia": "Medicamentos: metformina 850 mg cada 12 horas, insulina NPH 18 UI en la mañana, losartán 50 mg diarios.",
+        "confianza": 0.9977
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9934
+      }
+    },
+    "aviso_medico": null,
+    "aviso_palabras": 0,
+    "estado_medico": "no_aplica",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4500,
+      "costo_usd": 0.00045,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-035",
+    "paciente_id": "PAC-335",
+    "medico_id": "MED-02",
+    "codigo_cie10": "E11",
+    "resultado": "candidato",
+    "criterios": {
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente hombre de 43 años."
+      },
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente hombre de 43 años.",
+        "confianza": 0.998
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en noviembre de 2022, hipertensión arterial.",
+        "confianza": 0.9965
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 7,9 %, colesterol LDL 89 mg/dL.",
+        "confianza": 0.9955
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,1 mg/dL, VFG estimada 108 mL/min.",
+        "confianza": 0.9888
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "No usa insulina.",
+        "confianza": 0.9965
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "Participó en un estudio que terminó en enero de 2025.",
+        "confianza": 0.9785
+      }
+    },
+    "aviso_medico": "PAC-335: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 27,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4512,
+      "costo_usd": 0.000451,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-036",
+    "paciente_id": "PAC-336",
+    "medico_id": "MED-05",
+    "codigo_cie10": "E11",
+    "resultado": "revisar",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 55 años.",
+        "confianza": 0.9985
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en noviembre de 2019, hipertensión arterial.",
+        "confianza": 0.9987
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 9,6 %, colesterol LDL 113 mg/dL.",
+        "confianza": 0.9977
+      },
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente mujer de 55 años."
+      },
+      "renal": {
+        "estado": "sin_info",
+        "evidencia": null,
+        "confianza": 0.9875
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "No usa insulina.",
+        "confianza": 0.9979
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.997
+      }
+    },
+    "aviso_medico": "PAC-336: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: insulina, otro estudio (6m). Falta verificar: IR grave (VFG<30). Decisión sujeta al médico.",
+    "aviso_palabras": 29,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4814,
+      "costo_usd": 0.000481,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-037",
+    "paciente_id": "PAC-337",
+    "medico_id": "MED-04",
+    "codigo_cie10": "E11",
+    "resultado": "no_candidato",
+    "criterios": {
+      "edad": {
+        "estado": "no_cumple",
+        "evidencia": "Paciente mujer de 31 años.",
+        "confianza": 0.9955
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en febrero de 2023, hipertensión arterial.",
+        "confianza": 0.9963
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 9,7 %, colesterol LDL 100 mg/dL.",
+        "confianza": 0.9973
+      },
+      "embarazo": {
+        "estado": "no_cumple",
+        "evidencia": "Test de embarazo negativo.",
+        "confianza": 0.9971
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 0,9 mg/dL, VFG estimada 109 mL/min.",
+        "confianza": 0.9914
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "No usa insulina.",
+        "confianza": 0.9982
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9985
+      }
+    },
+    "aviso_medico": null,
+    "aviso_palabras": 0,
+    "estado_medico": "no_aplica",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4958,
+      "costo_usd": 0.000496,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-038",
+    "paciente_id": "PAC-338",
+    "medico_id": "MED-03",
+    "codigo_cie10": "E11",
+    "resultado": "candidato",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 44 años.",
+        "confianza": 0.9983
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en julio de 2023, hipertensión arterial.",
+        "confianza": 0.988
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 8,0 %, colesterol LDL 134 mg/dL.",
+        "confianza": 0.9962
+      },
+      "embarazo": {
+        "estado": "no_cumple",
+        "evidencia": "Test de embarazo negativo.",
+        "confianza": 0.9952
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,0 mg/dL, VFG estimada 56 mL/min.",
+        "confianza": 0.9792
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.997
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9956
+      }
+    },
+    "aviso_medico": "PAC-338: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: embarazo, IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 28,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4886,
+      "costo_usd": 0.000489,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-039",
+    "paciente_id": "PAC-339",
+    "medico_id": "MED-05",
+    "codigo_cie10": "E11",
+    "resultado": "revisar",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 50 años.",
+        "confianza": 0.9974
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en abril de 2018, hipertensión arterial.",
+        "confianza": 0.9992
+      },
+      "hba1c": {
+        "estado": "sin_info",
+        "evidencia": null,
+        "confianza": 0.9989
+      },
+      "embarazo": {
+        "estado": "no_cumple",
+        "evidencia": "Test de embarazo negativo.",
+        "confianza": 0.9953
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,1 mg/dL, VFG estimada 97 mL/min.",
+        "confianza": 0.9878
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "No usa insulina.",
+        "confianza": 0.9961
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9961
+      }
+    },
+    "aviso_medico": "PAC-339: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11). Descartado: embarazo, IR grave (VFG<30), insulina, otro estudio (6m). Falta verificar: HbA1c (7,5-10%). Decisión sujeta al médico.",
+    "aviso_palabras": 30,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4974,
+      "costo_usd": 0.000497,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-040",
+    "paciente_id": "PAC-340",
+    "medico_id": "MED-06",
+    "codigo_cie10": "E11",
+    "resultado": "revisar",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 47 años.",
+        "confianza": 0.9981
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en marzo de 2023, hipertensión arterial.",
+        "confianza": 0.9928
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 7,7 %, colesterol LDL 96 mg/dL.",
+        "confianza": 0.9956
+      },
+      "embarazo": {
+        "estado": "no_cumple",
+        "evidencia": "Test de embarazo negativo.",
+        "confianza": 0.9851
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,0 mg/dL, VFG estimada 82 mL/min.",
+        "confianza": 0.9885
+      },
+      "insulina": {
+        "estado": "sin_info",
+        "evidencia": null,
+        "confianza": 0.9903
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.994
+      }
+    },
+    "aviso_medico": "PAC-340: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: embarazo, IR grave (VFG<30), otro estudio (6m). Falta verificar: insulina. Decisión sujeta al médico.",
+    "aviso_palabras": 30,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4718,
+      "costo_usd": 0.000472,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-041",
+    "paciente_id": "PAC-341",
+    "medico_id": "MED-02",
+    "codigo_cie10": "E11",
+    "resultado": "candidato",
+    "criterios": {
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente hombre de 49 años."
+      },
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente hombre de 49 años.",
+        "confianza": 0.9828
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en julio de 2020, hipertensión arterial.",
+        "confianza": 0.9902
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 8,5 %, colesterol LDL 92 mg/dL.",
+        "confianza": 0.9778
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 0,8 mg/dL, VFG estimada 88 mL/min.",
+        "confianza": 0.9601
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "No usa insulina.",
+        "confianza": 0.9797
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9916
+      }
+    },
+    "aviso_medico": "PAC-341: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 27,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4449,
+      "costo_usd": 0.000445,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-042",
+    "paciente_id": "PAC-342",
+    "medico_id": "MED-05",
+    "codigo_cie10": "E11",
+    "resultado": "no_candidato",
+    "criterios": {
+      "edad": {
+        "estado": "no_cumple",
+        "evidencia": "Paciente mujer de 38 años.",
+        "confianza": 0.998
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en octubre de 2019, hipertensión arterial.",
+        "confianza": 0.9987
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 8,2 %, colesterol LDL 138 mg/dL.",
+        "confianza": 0.9987
+      },
+      "embarazo": {
+        "estado": "cumple",
+        "evidencia": "Cursa embarazo de 26 semanas.",
+        "confianza": 0.9994
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 0,9 mg/dL, VFG estimada 81 mL/min.",
+        "confianza": 0.994
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "No usa insulina.",
+        "confianza": 0.9982
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9987
+      }
+    },
+    "aviso_medico": null,
+    "aviso_palabras": 0,
+    "estado_medico": "no_aplica",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4950,
+      "costo_usd": 0.000495,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-043",
+    "paciente_id": "PAC-343",
+    "medico_id": "MED-05",
+    "codigo_cie10": "E11",
+    "resultado": "revisar",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 41 años.",
+        "confianza": 0.9981
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en abril de 2024, hipertensión arterial.",
+        "confianza": 0.9875
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 9,4 %, colesterol LDL 92 mg/dL.",
+        "confianza": 0.9956
+      },
+      "embarazo": {
+        "estado": "sin_info",
+        "evidencia": null,
+        "confianza": 0.9922
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 0,9 mg/dL, VFG estimada 106 mL/min.",
+        "confianza": 0.9906
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.9974
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9948
+      }
+    },
+    "aviso_medico": "PAC-343: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Falta verificar: embarazo. Decisión sujeta al médico.",
+    "aviso_palabras": 30,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4685,
+      "costo_usd": 0.000469,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-044",
+    "paciente_id": "PAC-344",
+    "medico_id": "MED-02",
+    "codigo_cie10": "E11",
+    "resultado": "no_candidato",
+    "criterios": {
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente hombre de 70 años."
+      },
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente hombre de 70 años.",
+        "confianza": 0.9986
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en julio de 2022, hipertensión arterial.",
+        "confianza": 0.9966
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 9,9 %, colesterol LDL 118 mg/dL.",
+        "confianza": 0.9978
+      },
+      "renal": {
+        "estado": "cumple",
+        "evidencia": "Función renal: creatinina 2,8 mg/dL, VFG estimada 15 mL/min.",
+        "confianza": 0.9963
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "No usa insulina.",
+        "confianza": 0.9989
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9979
+      }
+    },
+    "aviso_medico": null,
+    "aviso_palabras": 0,
+    "estado_medico": "no_aplica",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4146,
+      "costo_usd": 0.000415,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-045",
+    "paciente_id": "PAC-345",
+    "medico_id": "MED-05",
+    "codigo_cie10": "E11",
+    "resultado": "revisar",
+    "criterios": {
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente hombre de 72 años."
+      },
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente hombre de 72 años.",
+        "confianza": 0.9972
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en enero de 2022, hipertensión arterial.",
+        "confianza": 0.9925
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 8,8 %, colesterol LDL 87 mg/dL.",
+        "confianza": 0.9953
+      },
+      "renal": {
+        "estado": "sin_info",
+        "evidencia": null,
+        "confianza": 0.9744
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.9969
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9936
+      }
+    },
+    "aviso_medico": "PAC-345: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: insulina, otro estudio (6m). Falta verificar: IR grave (VFG<30). Decisión sujeta al médico.",
+    "aviso_palabras": 29,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4232,
+      "costo_usd": 0.000423,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-046",
+    "paciente_id": "PAC-346",
+    "medico_id": "MED-01",
+    "codigo_cie10": "E11",
+    "resultado": "no_candidato",
+    "criterios": {
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente hombre de 66 años."
+      },
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente hombre de 66 años.",
+        "confianza": 0.9799
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en abril de 2020, hipertensión arterial.",
+        "confianza": 0.9827
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 8,1 %, colesterol LDL 102 mg/dL.",
+        "confianza": 0.9723
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,2 mg/dL, VFG estimada 86 mL/min.",
+        "confianza": 0.9515
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "No usa insulina.",
+        "confianza": 0.978
+      },
+      "otro_estudio": {
+        "estado": "cumple",
+        "evidencia": "Participa actualmente en el estudio ABC-17.",
+        "confianza": 0.9745
+      }
+    },
+    "aviso_medico": null,
+    "aviso_palabras": 0,
+    "estado_medico": "no_aplica",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4477,
+      "costo_usd": 0.000448,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-047",
+    "paciente_id": "PAC-347",
+    "medico_id": "MED-03",
+    "codigo_cie10": "E11",
+    "resultado": "no_candidato",
+    "criterios": {
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente hombre de 74 años."
+      },
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente hombre de 74 años.",
+        "confianza": 0.9975
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en febrero de 2022, hipertensión arterial.",
+        "confianza": 0.9953
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 9,0 %, colesterol LDL 101 mg/dL.",
+        "confianza": 0.9966
+      },
+      "renal": {
+        "estado": "cumple",
+        "evidencia": "Función renal: creatinina 3,4 mg/dL, VFG estimada 28 mL/min.",
+        "confianza": 0.9793
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.9978
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9974
+      }
+    },
+    "aviso_medico": null,
+    "aviso_palabras": 0,
+    "estado_medico": "no_aplica",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4400,
+      "costo_usd": 0.00044,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-048",
+    "paciente_id": "PAC-348",
+    "medico_id": "MED-05",
+    "codigo_cie10": "E11",
+    "resultado": "no_candidato",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 60 años.",
+        "confianza": 0.997
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en octubre de 2023, hipertensión arterial.",
+        "confianza": 0.9858
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 8,3 %, colesterol LDL 92 mg/dL.",
+        "confianza": 0.9955
+      },
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente mujer de 60 años."
+      },
+      "renal": {
+        "estado": "cumple",
+        "evidencia": "Función renal: creatinina 3,5 mg/dL, VFG estimada 19 mL/min.",
+        "confianza": 0.9955
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.9973
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9963
+      }
+    },
+    "aviso_medico": null,
+    "aviso_palabras": 0,
+    "estado_medico": "no_aplica",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4669,
+      "costo_usd": 0.000467,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-049",
+    "paciente_id": "PAC-349",
+    "medico_id": "MED-03",
+    "codigo_cie10": "E11",
+    "resultado": "candidato",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 48 años.",
+        "confianza": 0.998
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en marzo de 2022, hipertensión arterial.",
+        "confianza": 0.9953
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 8,8 %, colesterol LDL 127 mg/dL.",
+        "confianza": 0.9962
+      },
+      "embarazo": {
+        "estado": "no_cumple",
+        "evidencia": "Test de embarazo negativo.",
+        "confianza": 0.9927
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 0,9 mg/dL, VFG estimada 77 mL/min.",
+        "confianza": 0.9833
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.994
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9976
+      }
+    },
+    "aviso_medico": "PAC-349: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: embarazo, IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 28,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4958,
+      "costo_usd": 0.000496,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-050",
+    "paciente_id": "PAC-350",
+    "medico_id": "MED-03",
+    "codigo_cie10": null,
+    "resultado": "no_candidato",
+    "criterios": {
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente hombre de 64 años."
+      },
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente hombre de 64 años.",
+        "confianza": 0.9691
+      },
+      "diagnostico": {
+        "estado": "no_cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en septiembre de 2026, hipertensión arterial.",
+        "confianza": 0.9559
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 9,1 %, colesterol LDL 115 mg/dL.",
+        "confianza": 0.9692
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,2 mg/dL, VFG estimada 55 mL/min.",
+        "confianza": 0.9296
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.9787
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9876
+      }
+    },
+    "aviso_medico": null,
+    "aviso_palabras": 0,
+    "estado_medico": "no_aplica",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4435,
+      "costo_usd": 0.000443,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-051",
+    "paciente_id": "PAC-351",
+    "medico_id": "MED-06",
+    "codigo_cie10": "E11",
+    "resultado": "candidato",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 53 años.",
+        "confianza": 0.9987
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en abril de 2024, hipertensión arterial.",
+        "confianza": 0.9936
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 9,6 %, colesterol LDL 122 mg/dL.",
+        "confianza": 0.9986
+      },
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente mujer de 53 años."
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 0,9 mg/dL, VFG estimada 109 mL/min.",
+        "confianza": 0.9922
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "No usa insulina.",
+        "confianza": 0.9989
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9971
+      }
+    },
+    "aviso_medico": "PAC-351: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 27,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4725,
+      "costo_usd": 0.000472,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-052",
+    "paciente_id": "PAC-352",
+    "medico_id": "MED-04",
+    "codigo_cie10": "E11",
+    "resultado": "candidato",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 53 años.",
+        "confianza": 0.9985
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en noviembre de 2022, hipertensión arterial.",
+        "confianza": 0.9961
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 9,0 %, colesterol LDL 109 mg/dL.",
+        "confianza": 0.9961
+      },
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente mujer de 53 años."
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,1 mg/dL, VFG estimada 79 mL/min.",
+        "confianza": 0.987
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.998
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "Participó en un estudio que terminó en enero de 2025.",
+        "confianza": 0.9867
+      }
+    },
+    "aviso_medico": "PAC-352: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 27,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4797,
+      "costo_usd": 0.00048,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-053",
+    "paciente_id": "PAC-353",
+    "medico_id": "MED-05",
+    "codigo_cie10": "E11",
+    "resultado": "no_candidato",
+    "criterios": {
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente hombre de 55 años."
+      },
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente hombre de 55 años.",
+        "confianza": 0.9991
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en mayo de 2018, hipertensión arterial.",
+        "confianza": 0.9989
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 8,1 %, colesterol LDL 117 mg/dL.",
+        "confianza": 0.9981
+      },
+      "renal": {
+        "estado": "cumple",
+        "evidencia": "Función renal: creatinina 3,8 mg/dL, VFG estimada 14 mL/min.",
+        "confianza": 0.9945
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "No usa insulina.",
+        "confianza": 0.9977
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9971
+      }
+    },
+    "aviso_medico": null,
+    "aviso_palabras": 0,
+    "estado_medico": "no_aplica",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4174,
+      "costo_usd": 0.000417,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-054",
+    "paciente_id": "PAC-354",
+    "medico_id": "MED-03",
+    "codigo_cie10": "E11",
+    "resultado": "no_candidato",
+    "criterios": {
+      "edad": {
+        "estado": "no_cumple",
+        "evidencia": "Paciente mujer de 82 años.",
+        "confianza": 0.9957
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en agosto de 2020, hipertensión arterial.",
+        "confianza": 0.9968
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 8,5 %, colesterol LDL 87 mg/dL.",
+        "confianza": 0.9948
+      },
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente mujer de 82 años."
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 0,9 mg/dL, VFG estimada 93 mL/min.",
+        "confianza": 0.9902
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "No usa insulina.",
+        "confianza": 0.9952
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9964
+      }
+    },
+    "aviso_medico": null,
+    "aviso_palabras": 0,
+    "estado_medico": "no_aplica",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4709,
+      "costo_usd": 0.000471,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-055",
+    "paciente_id": "PAC-355",
+    "medico_id": "MED-01",
+    "codigo_cie10": "E11",
+    "resultado": "no_candidato",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 74 años.",
+        "confianza": 0.9762
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en agosto de 2024, hipertensión arterial.",
+        "confianza": 0.9539
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 9,0 %, colesterol LDL 123 mg/dL.",
+        "confianza": 0.9792
+      },
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente mujer de 74 años."
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 0,9 mg/dL, VFG estimada 78 mL/min.",
+        "confianza": 0.9503
+      },
+      "insulina": {
+        "estado": "cumple",
+        "evidencia": "Medicamentos: metformina 850 mg cada 12 horas, insulina glargina 20 UI cada noche, losartán 50 mg diarios.",
+        "confianza": 0.9927
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9908
+      }
+    },
+    "aviso_medico": null,
+    "aviso_palabras": 0,
+    "estado_medico": "no_aplica",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4821,
+      "costo_usd": 0.000482,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-056",
+    "paciente_id": "PAC-356",
+    "medico_id": "MED-03",
+    "codigo_cie10": "E11",
+    "resultado": "candidato",
+    "criterios": {
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente hombre de 63 años."
+      },
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente hombre de 63 años.",
+        "confianza": 0.9988
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en agosto de 2021, hipertensión arterial.",
+        "confianza": 0.9953
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 8,2 %, colesterol LDL 102 mg/dL.",
+        "confianza": 0.9979
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 0,7 mg/dL, VFG estimada 104 mL/min.",
+        "confianza": 0.9935
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.9979
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9957
+      }
+    },
+    "aviso_medico": "PAC-356: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 27,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4160,
+      "costo_usd": 0.000416,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-057",
+    "paciente_id": "PAC-357",
+    "medico_id": "MED-01",
+    "codigo_cie10": "E11",
+    "resultado": "candidato",
+    "criterios": {
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente mujer de 52 años.",
+        "confianza": 0.9973
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en enero de 2020, hipertensión arterial.",
+        "confianza": 0.9974
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 9,8 %, colesterol LDL 110 mg/dL.",
+        "confianza": 0.9941
+      },
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente mujer de 52 años."
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,0 mg/dL, VFG estimada 62 mL/min.",
+        "confianza": 0.981
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "No usa insulina.",
+        "confianza": 0.998
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9967
+      }
+    },
+    "aviso_medico": "PAC-357: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 27,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4685,
+      "costo_usd": 0.000469,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-058",
+    "paciente_id": "PAC-358",
+    "medico_id": "MED-02",
+    "codigo_cie10": null,
+    "resultado": "revisar",
+    "criterios": {
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente hombre de 61 años."
+      },
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente hombre de 61 años.",
+        "confianza": 0.9965
+      },
+      "diagnostico": {
+        "estado": "sin_info",
+        "evidencia": null,
+        "confianza": 0.8552
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 9,3 %, colesterol LDL 125 mg/dL.",
+        "confianza": 0.9946
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,1 mg/dL, VFG estimada 86 mL/min.",
+        "confianza": 0.9901
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.9938
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9932
+      }
+    },
+    "aviso_medico": "PAC-358: requiere revisión para EST-01. Cumple: edad (40-75), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Falta verificar: DM2 ≥1 año (E11). Decisión sujeta al médico.",
+    "aviso_palabras": 28,
+    "estado_medico": "pendiente",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4118,
+      "costo_usd": 0.000412,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-059",
+    "paciente_id": "PAC-359",
+    "medico_id": "MED-04",
+    "codigo_cie10": "E11",
+    "resultado": "no_candidato",
+    "criterios": {
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente hombre de 85 años."
+      },
+      "edad": {
+        "estado": "no_cumple",
+        "evidencia": "Paciente hombre de 85 años.",
+        "confianza": 0.9967
+      },
+      "diagnostico": {
+        "estado": "cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en noviembre de 2023, hipertensión arterial.",
+        "confianza": 0.9862
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 8,3 %, colesterol LDL 117 mg/dL.",
+        "confianza": 0.9982
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 1,0 mg/dL, VFG estimada 56 mL/min.",
+        "confianza": 0.9852
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.9991
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9968
+      }
+    },
+    "aviso_medico": null,
+    "aviso_palabras": 0,
+    "estado_medico": "no_aplica",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4146,
+      "costo_usd": 0.000415,
+      "confidence_threshold": 0.65
+    }
+  },
+  {
+    "nota_id": "NOTA-060",
+    "paciente_id": "PAC-360",
+    "medico_id": "MED-04",
+    "codigo_cie10": null,
+    "resultado": "no_candidato",
+    "criterios": {
+      "embarazo": {
+        "estado": "no_aplica",
+        "evidencia": "Paciente hombre de 57 años."
+      },
+      "edad": {
+        "estado": "cumple",
+        "evidencia": "Paciente hombre de 57 años.",
+        "confianza": 0.9984
+      },
+      "diagnostico": {
+        "estado": "no_cumple",
+        "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en agosto de 2026, hipertensión arterial.",
+        "confianza": 0.9962
+      },
+      "hba1c": {
+        "estado": "cumple",
+        "evidencia": "Exámenes recientes: HbA1c 7,6 %, colesterol LDL 139 mg/dL.",
+        "confianza": 0.9905
+      },
+      "renal": {
+        "estado": "no_cumple",
+        "evidencia": "Función renal: creatinina 0,7 mg/dL, VFG estimada 72 mL/min.",
+        "confianza": 0.9923
+      },
+      "insulina": {
+        "estado": "no_cumple",
+        "evidencia": "Sin insulina.",
+        "confianza": 0.998
+      },
+      "otro_estudio": {
+        "estado": "no_cumple",
+        "evidencia": "No participa en otros estudios clínicos.",
+        "confianza": 0.9941
+      }
+    },
+    "aviso_medico": null,
+    "aviso_palabras": 0,
+    "estado_medico": "no_aplica",
+    "usage": {
+      "model": "baseten/mammoth-1-20261021",
+      "input_tokens": 4118,
+      "costo_usd": 0.000412,
+      "confidence_threshold": 0.65
+    }
+  }
+]

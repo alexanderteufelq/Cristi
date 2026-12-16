@@ -1,1 +1,1 @@
-"""Conectores de modelos para Cristi (Qwen, DREX y ChatGPT)."""
+"""Conectores de modelos para Cristi (Qwen, Mammoth-1 y ChatGPT)."""

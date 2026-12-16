@@ -62,14 +62,14 @@ Además de aprobar los **6 criterios bloqueantes (`CA1–CA6`)** de la Sección 
 
 > **Nota sobre splits (`dev` vs `test_holdout` vs `30 notas`):** Durante el desarrollo iteramos sobre `data/processed/dev.csv` (`10` notas). El puntaje comparativo final se reporta tanto en el **test ciego** (`data/processed/test_holdout.csv`, `20` notas) como en las **30 notas completas** (`data/raw/etiquetas.csv`, requerido por `R8`, `CA1` y `CA7`).
 
-### Tabla Comparativa (Scorecard — Baseline + 3 Modelos)
+### Tabla Comparativa Oficial (Scorecard `full30` — Baseline + 3 Modelos Finalistas)
 
 | Modelo | Gate `CA1–CA6` | 1. Macro-F1 (35) | 2. Criterios (25) | 3. Eficiencia (15) | 4. Estrés (10) | 5. Soberanía/Costo (10) | 6. Latencia (5) | **TOTAL (100)** | Costo/nota |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Baseline** (palabras clave) | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `10` | `5` | **`[TBD]`** | `$0,00` |
-| **Modelo 1:** Qwen (open-weight) | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | **`[TBD]`** | `[TBD]` |
-| **Modelo 2:** DREX (probabilístico) | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | **`[TBD]`** | `[TBD]` |
-| **Modelo 3:** ChatGPT (OpenAI — de pago) | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | **`[TBD]`** | `[TBD]` |
+| **Baseline** (palabras clave) | ❌ `NO APTO` | `7,42` | `17,50` | `5,00` | `2,50` | `10,00` | `5,00` | **`47,42`** | `$0,000000` |
+| **Modelo 1:** Qwen (`qwen/qwen3.7-flash`) | ❌ `NO APTO` | `32,55` | `24,29` | `14,00` | `7,50` | `8,00` | `3,00` | **`89,34`** | `$0,000046` |
+| **Modelo 2:** Mammoth-1 (`baseten/mammoth-1`) 🏆 | ✅ **`APTO`** | **`35,00`** | **`25,00`** | **`15,00`** | **`10,00`** | **`8,00`** | **`5,00`** | **`98,00`** | `$0,000456` |
+| **Modelo 3:** ChatGPT (`openai/gpt-6-luna`) | ✅ `APTO` | `35,00` | `25,00` | `15,00` | `10,00` | `3,00` | `3,00` | **`91,00`** | `$0,000136` |
 
 ---
 

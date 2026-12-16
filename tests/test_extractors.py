@@ -1,11 +1,11 @@
-"""Pruebas unitarias (con clientes HTTP simulados) para conectores Qwen, ChatGPT y DREX."""
+"""Pruebas unitarias (con clientes HTTP simulados) para conectores Qwen, Mammoth-1 y ChatGPT."""
 
 import json
 import unittest
 
 from src.extractors.common import PrivacyViolationError
-from src.extractors.drex_extractor import DrexExtractor, OPCION_SIN_INFO
 from src.extractors.llm_extractor import LLMExtractor
+from src.extractors.mammoth_extractor import MammothExtractor
 from src.rules import verificar_cita_literal
 
 
@@ -83,47 +83,40 @@ class TestExtractors(unittest.TestCase):
         for c_data in out["criterios"].values():
             self.assertTrue(verificar_cita_literal(c_data["evidencia"], NOTA_LIMPIA["texto"]))
 
-    def test_drex_baja_confianza_deriva_a_revisar_r5(self) -> None:
-        """DREX: baja confianza (< 0.65) en un criterio deriva a sin_info -> revisar (R5)."""
-        def fake_drex(**kwargs):
-            opciones = kwargs["opciones"]
-            pregunta = kwargs["pregunta"]
-            if OPCION_SIN_INFO in opciones:
-                # Retrieval: simula que encuentra la oración relevante con 0.90
-                for o in opciones:
-                    if "años" in pregunta and "50 años" in o:
-                        return {opt: (0.95 if opt == o else 0.01) for opt in opciones}
-                    if "diabetes" in pregunta and "Diabetes" in o:
-                        return {opt: (0.95 if opt == o else 0.01) for opt in opciones}
-                    if "HbA1c" in pregunta and "HbA1c" in o:
-                        return {opt: (0.95 if opt == o else 0.01) for opt in opciones}
-                    if "renal" in pregunta and "VFG" in o:
-                        return {opt: (0.95 if opt == o else 0.01) for opt in opciones}
-                    if "insulina" in pregunta and "Sin insulina" in o:
-                        return {opt: (0.95 if opt == o else 0.01) for opt in opciones}
-                    if "estudios" in pregunta and "estudios" in o:
-                        return {opt: (0.95 if opt == o else 0.01) for opt in opciones}
-                return {opt: (0.9 if opt == OPCION_SIN_INFO else 0.01) for opt in opciones}
+    def test_mammoth_baja_confianza_deriva_a_revisar_r5(self) -> None:
+        """Mammoth-1 (/v1/decisions batch): baja probabilidad (< 0.65) deriva a sin_info -> revisar (R5)."""
+        def fake_mammoth(**kwargs):
+            return {
+                "model": "baseten/mammoth-1-20261021",
+                "answers": {
+                    "dec_edad": {"choice": "cumple", "probabilities": {"cumple": 0.99}},
+                    "cita_edad": {"choice": "1", "probabilities": {"1": 0.99}},
+                    "dec_diagnostico": {"choice": "cumple", "probabilities": {"cumple": 0.98}},
+                    "cita_diagnostico": {"choice": "2", "probabilities": {"2": 0.98}},
+                    "dec_hba1c": {"choice": "cumple", "probabilities": {"cumple": 0.99}},
+                    "cita_hba1c": {"choice": "3", "probabilities": {"3": 0.99}},
+                    "dec_renal": {"choice": "no_cumple", "probabilities": {"no_cumple": 0.98}},
+                    "cita_renal": {"choice": "4", "probabilities": {"4": 0.98}},
+                    "dec_insulina": {"choice": "no_cumple", "probabilities": {"no_cumple": 0.52}},
+                    "cita_insulina": {"choice": "6", "probabilities": {"6": 0.95}},
+                    "dec_otro_estudio": {"choice": "no_cumple", "probabilities": {"no_cumple": 0.97}},
+                    "cita_otro_estudio": {"choice": "7", "probabilities": {"7": 0.97}},
+                },
+                "usage": {"input_tokens": 420, "cost": 0.000042},
+            }
 
-            # Decisión: devuelve baja confianza (0.52) específicamente para insulina -> debe ir a sin_info
-            if "insulina" in pregunta:
-                return {"cumple": 0.48, "no_cumple": 0.52, "sin_info": 0.0}
-            if "estudio" in pregunta or "renal" in pregunta:
-                return {"cumple": 0.02, "no_cumple": 0.96, "sin_info": 0.02}
-            return {"cumple": 0.95, "no_cumple": 0.03, "sin_info": 0.02}
-
-        ext = DrexExtractor(
-            base_url="https://api.nace.ai/v1",
+        ext = MammothExtractor(
+            base_url="https://openrouter.ai/api/v1",
             api_key="key",
-            model="drex-v2.0",
+            model="baseten/mammoth-1",
             confidence_threshold=0.65,
-            decision_client=fake_drex,
+            decision_client=fake_mammoth,
         )
         out = ext.evaluar_nota(NOTA_LIMPIA, ya_anonimizada=True)
 
-        # Por baja confianza (0.52 < 0.65), insulina queda sin_info y paciente pasa a revisar (R5)
         self.assertEqual(out["criterios"]["insulina"]["estado"], "sin_info")
         self.assertEqual(out["resultado"], "revisar")
+        self.assertAlmostEqual(out["usage"]["costo_usd"], 0.000042)
         for c_data in out["criterios"].values():
             self.assertTrue(verificar_cita_literal(c_data["evidencia"], NOTA_LIMPIA["texto"]))
 

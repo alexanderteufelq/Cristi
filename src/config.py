@@ -2,8 +2,20 @@
 
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
+from typing import Any, Dict
+
+
+MODELS_CONFIG_PATH = Path("config/models.json")
+
+
+def cargar_config_modelos(ruta: Path = MODELS_CONFIG_PATH) -> Dict[str, Dict[str, Any]]:
+    """Lee la configuración versionada de modelos desde config/models.json."""
+    if not ruta.exists():
+        return {}
+    return json.loads(ruta.read_text(encoding="utf-8"))
 
 
 def cargar_env(ruta: Path = Path(".env")) -> None:

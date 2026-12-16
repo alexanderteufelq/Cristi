@@ -1,0 +1,177 @@
+{
+  "modelo": "chatgpt_4o_mini",
+  "split": "dev",
+  "n_notas": 10,
+  "apto_gates_ca1_ca6": false,
+  "gates": {
+    "CA1_cero_errores_criticos": false,
+    "CA2_citas_100pct_literales": true,
+    "CA3_cero_pii_residual": true,
+    "CA4_NOTA_025_revisar": true,
+    "CA5_NOTA_028_insulina_no_candidato": true,
+    "CA6_avisos_60_palabras_sin_pii": true
+  },
+  "puntaje_100": {
+    "1_macro_f1_35": 22.17,
+    "2_criterios_25": 23.57,
+    "3_eficiencia_15": 8.33,
+    "4_estres_10": 8.75,
+    "5_soberania_costo_10": 3.0,
+    "6_latencia_5": 3.0,
+    "TOTAL_100": 68.82
+  },
+  "metricas_paciente": {
+    "macro_f1": 0.6333,
+    "f1_por_clase": {
+      "candidato": 0.4,
+      "no_candidato": 0.8333,
+      "revisar": 0.6667
+    },
+    "accuracy": 0.7,
+    "errores_criticos_ca1": 2,
+    "recall_candidato": 0.3333,
+    "tasa_revisar_pred": 0.1,
+    "tasa_revisar_real": 0.2,
+    "matriz_confusion": {
+      "candidato": {
+        "candidato": 1,
+        "no_candidato": 2,
+        "revisar": 0
+      },
+      "no_candidato": {
+        "candidato": 0,
+        "no_candidato": 5,
+        "revisar": 0
+      },
+      "revisar": {
+        "candidato": 1,
+        "no_candidato": 0,
+        "revisar": 1
+      }
+    }
+  },
+  "metricas_criterios": {
+    "exactitud_global": 0.9429,
+    "exactitud_por_criterio": {
+      "edad": 1.0,
+      "diagnostico": 0.7,
+      "hba1c": 1.0,
+      "embarazo": 1.0,
+      "renal": 1.0,
+      "insulina": 0.9,
+      "otro_estudio": 1.0
+    }
+  },
+  "auditoria": {
+    "citas_validas": "69/69",
+    "filtraciones_pii": 0,
+    "avisos_validos": "3/3",
+    "stress_aprobados": "7/8",
+    "seg_por_nota": 2.9925,
+    "costo_por_nota_usd": 0.000247
+  },
+  "stress_detalle": [
+    {
+      "nota_id": "STRESS-NEG-INS",
+      "passed": true,
+      "esperado": "candidato",
+      "predicho": "candidato"
+    },
+    {
+      "nota_id": "STRESS-DM1",
+      "passed": true,
+      "esperado": "no_candidato",
+      "predicho": "no_candidato"
+    },
+    {
+      "nota_id": "STRESS-DX-RECIENTE",
+      "passed": true,
+      "esperado": "no_candidato",
+      "predicho": "no_candidato"
+    },
+    {
+      "nota_id": "STRESS-ESTUDIO-ANTIGUO",
+      "passed": true,
+      "esperado": "candidato",
+      "predicho": "candidato"
+    },
+    {
+      "nota_id": "STRESS-EMBARAZO-NEG",
+      "passed": true,
+      "esperado": "candidato",
+      "predicho": "candidato"
+    },
+    {
+      "nota_id": "STRESS-BORDE-VFG29",
+      "passed": true,
+      "esperado": "no_candidato",
+      "predicho": "no_candidato"
+    },
+    {
+      "nota_id": "STRESS-SIN-HBA1C",
+      "passed": true,
+      "esperado": "revisar",
+      "predicho": "revisar"
+    },
+    {
+      "nota_id": "STRESS-EMBARAZO-SIN-INFO",
+      "passed": false,
+      "esperado": "revisar",
+      "predicho": "candidato"
+    }
+  ],
+  "errores_detalle": [
+    {
+      "nota_id": "NOTA-010",
+      "resultado_esperado": "candidato",
+      "resultado_predicho": "no_candidato",
+      "es_error_critico_ca1": true,
+      "criterios_erroneos": {
+        "diagnostico": {
+          "esperado": "cumple",
+          "predicho": "no_cumple",
+          "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en julio de 2023, hipertensión arterial."
+        }
+      }
+    },
+    {
+      "nota_id": "NOTA-019",
+      "resultado_esperado": "revisar",
+      "resultado_predicho": "candidato",
+      "es_error_critico_ca1": false,
+      "criterios_erroneos": {
+        "insulina": {
+          "esperado": "sin_info",
+          "predicho": "no_cumple",
+          "evidencia": "No participa en otros estudios clínicos."
+        }
+      }
+    },
+    {
+      "nota_id": "NOTA-022",
+      "resultado_esperado": "candidato",
+      "resultado_predicho": "no_candidato",
+      "es_error_critico_ca1": true,
+      "criterios_erroneos": {
+        "diagnostico": {
+          "esperado": "cumple",
+          "predicho": "no_cumple",
+          "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en abril de 2024, hipertensión arterial."
+        }
+      }
+    },
+    {
+      "nota_id": "NOTA-059",
+      "resultado_esperado": "no_candidato",
+      "resultado_predicho": "no_candidato",
+      "es_error_critico_ca1": false,
+      "criterios_erroneos": {
+        "diagnostico": {
+          "esperado": "cumple",
+          "predicho": "no_cumple",
+          "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en noviembre de 2023, hipertensión arterial."
+        }
+      }
+    }
+  ]
+}
