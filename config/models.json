@@ -5,7 +5,7 @@
     "confidence_threshold": 0.65,
     "sovereignty_pts": 5.0,
     "default_cost_per_note_usd": 0.000456,
-    "notes": "Modelo ganador (open-weight Apache 2.0 basado en Qwen3.5-27B). Soporta OpenRouter y despliegue local vía MAMMOTH_BASE_URL ($0)."
+    "notes": "Modelo ganador (open-weight Apache 2.0 + MIT, baselabs/mammoth-1 sobre Qwen3.5-27B). Soporta OpenRouter y despliegue local vía MAMMOTH_BASE_URL ($0)."
   },
   "qwen": {
     "base_url": "https://openrouter.ai/api/v1",

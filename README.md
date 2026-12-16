@@ -35,7 +35,7 @@ flowchart LR
 - **Verificación estricta de citas (R3 / CA2):** Cada cita propuesta se valida con búsqueda literal sobre el texto anonimizado/original de la nota. Si no coincide exactamente, se descarta o degrada a `sin_info` para impedir evidencia fabricada.
 - **Privacidad antes del modelo (R6 / CA3):** La capa de anonimización corre localmente mediante expresiones regulares (sin exigir dígito verificador válido en RUT, ya que los RUT ficticios de prueba tienen DV inválido a propósito según `LEEME.txt`) y detección de nombres/contacto antes de construir cualquier prompt o salida.
 - **Fecha de referencia fija:** `2026-12-16` (usada para evaluar antigüedad del diagnóstico ≥ 1 año y participación en otros estudios en los últimos 6 meses).
-- **Operación abierta y desplegable en UC CHRISTUS:** El modelo ganador (**`baseten/mammoth-1`**, basado en `Qwen3.5-27B`, licencia *open-weight* Apache 2.0) corre en el prototipo vía OpenRouter `/api/v1/decisions` sobre texto ya anonimizado (`USD $0,000456/nota`, `0,61 s/nota`), y soporta despliegue local/*on-premise* sin API key mediante `MAMMOTH_BASE_URL` en la infraestructura de UC CHRISTUS con soberanía total de datos y costo marginal `$0`.
+- **Operación abierta y desplegable en UC CHRISTUS:** El modelo ganador (**`baseten/mammoth-1`**, repositorio `baselabs/mammoth-1` basado en `Qwen3.5-27B`, licencia *open-weight* **Apache 2.0 + MIT**) corre en el prototipo vía OpenRouter `/api/v1/decisions` sobre texto ya anonimizado (`USD $0,000456/nota`, `0,61 s/nota`), y soporta despliegue local/*on-premise* sin API key mediante `MAMMOTH_BASE_URL` en infraestructura GPU de UC CHRISTUS con soberanía total de datos y costo marginal `$0`.
 - **Codificación estándar:** Diagnóstico de diabetes mellitus tipo 2 mapeado a **CIE-10 `E11`** (independiente de la antigüedad ≥ 1 año exigida por `EST-01`) y lectura activa de las tablas oficiales de la **Norma Técnica N°231** (`data/raw/codigos_n231/`: `tipo_identificador = 7`, `sexo_biologico_codigo`: `1 = Hombre`, `2 = Mujer`).
 
 ---
@@ -182,6 +182,20 @@ cp .env.example .env
 # .venv/bin/python -m src.evaluate --model qwen --split full30
 # .venv/bin/python -m src.evaluate --model chatgpt_6_luna --split full30
 ```
+
+### Despliegue local / *on-premise* (`USD $0,00/nota`)
+- **En servidor GPU de UC CHRISTUS (`baselabs/mammoth-1`, Apache 2.0 + MIT):** al ser un modelo de decisión de 27B parámetros, requiere GPU CUDA con ~68–80 GB VRAM (ej. A100/H100 80 GB, imagen `pytorch/pytorch:2.8.0-cuda12.8-cudnn9-devel`) y su runtime nativo `OneJev`/`qev`:
+  ```bash
+  hf download baselabs/mammoth-1 --local-dir mammoth-1
+  cd mammoth-1 && bash setup.sh
+  # Luego exponer el servicio local y apuntar Cristi sin API key:
+  MAMMOTH_BASE_URL=http://localhost:8000/v1 .venv/bin/python -m src.evaluate --model mammoth --split full30
+  ```
+- **En un PC/notebook sin GPU de 80 GB (Ollama local a `$0`):** Cristi también soporta modelos livianos vía Ollama con `QWEN_BASE_URL`:
+  ```bash
+  ollama pull qwen2.5:14b
+  QWEN_BASE_URL=http://localhost:11434/v1 .venv/bin/python -m src.evaluate --model qwen --model-id qwen2.5:14b --split full30
+  ```
 
 ---
 
