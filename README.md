@@ -31,31 +31,33 @@ flowchart LR
 ```
 
 ### Decisiones clave
-- **Separación de responsabilidades (IA + Reglas deterministas):** El modelo/NLP solo extrae el estado de cada criterio (`cumple`, `no cumple`, `sin información`) y su cita textual; la clasificación final del paciente (`candidato`, `no_candidato`, `revisar`) la ejecuta un motor de reglas determinista (R4 y R5) para garantizar trazabilidad y cumplimiento estricto de `CA1`.
-- **Verificación estricta de citas (R3 / CA2):** Cada cita propuesta se valida con búsqueda literal sobre el texto anonimizado/original de la nota. Si no coincide exactamente, se descarta o degrada a `sin información` para impedir evidencia fabricada.
-- **Privacidad antes del modelo (R6 / CA3):** La capa de anonimización corre localmente mediante expresiones regulares y detección de entidades antes de construir cualquier prompt o salida, asegurando que ningún dato personal salga del entorno local ni aparezca en el aviso.
+- **Separación de responsabilidades (IA + Reglas deterministas):** El extractor determina el estado de cada uno de los **7 criterios** (`cumple`, `no_cumple`, `sin_info` o `no_aplica`) y su cita textual; la clasificación final del paciente (`candidato`, `no_candidato`, `revisar`) la ejecuta un motor de reglas determinista (R4 y R5) para garantizar trazabilidad y cumplimiento estricto de `CA1`.
+- **Verificación estricta de citas (R3 / CA2):** Cada cita propuesta se valida con búsqueda literal sobre el texto anonimizado/original de la nota. Si no coincide exactamente, se descarta o degrada a `sin_info` para impedir evidencia fabricada.
+- **Privacidad antes del modelo (R6 / CA3):** La capa de anonimización corre localmente mediante expresiones regulares (sin exigir dígito verificador válido en RUT, ya que los RUT ficticios de prueba tienen DV inválido a propósito según `LEEME.txt`) y detección de nombres/contacto antes de construir cualquier prompt o salida.
+- **Fecha de referencia fija:** `2026-12-16` (usada para evaluar antigüedad del diagnóstico ≥ 1 año y participación en otros estudios en los últimos 6 meses).
 - **Operación local / costo cero:** *(Completar según implementación final: ej. modelo local vía Ollama / HuggingFace / pipeline NLP híbrido, sin dependencia de APIs pagadas).*
-- **Codificación estándar:** Diagnóstico de diabetes tipo 2 mapeado a **CIE-10 `E11`** y soporte para códigos de la **Norma Técnica N°231** (tipo de identificador y sexo biológico).
+- **Codificación estándar:** Diagnóstico de diabetes tipo 2 mapeado a **CIE-10 `E11`** y soporte para códigos de la **Norma Técnica N°231** (`tipo_identificador = 7`, `sexo_biologico_codigo`: `1 = Hombre`, `2 = Mujer`).
 
 ---
 
 ## 3. Reglas del Estudio Ficticio `EST-01`
 
-| Tipo | Criterio | Regla |
+Fecha de referencia: **`2026-12-16`**.
+
+| Tipo | Columna (`etiquetas.csv`) | Regla |
 | :--- | :--- | :--- |
-| **Inclusión** | Diagnóstico | Diabetes mellitus tipo 2 (CIE-10: `E11`) |
-| **Inclusión** | Edad | Entre 40 y 75 años (inclusive) |
-| **Inclusión** | Antigüedad del diagnóstico | 1 año o más |
-| **Inclusión** | HbA1c | Entre 7,5 % y 10,0 % (inclusive) |
-| **Exclusión** | Embarazo | Embarazo actual |
-| **Exclusión** | Función renal | Insuficiencia renal grave |
-| **Exclusión** | Tratamiento | Uso actual de insulina |
-| **Exclusión** | Otros estudios | Participación en otro estudio clínico en los últimos 6 meses |
+| **Inclusión** | `edad` | De 40 a 75 años (inclusive) |
+| **Inclusión** | `diagnostico` | Diabetes tipo 2 (CIE-10: `E11`) diagnosticada hace 1 año o más |
+| **Inclusión** | `hba1c` | Entre 7,5 % y 10,0 % (inclusive) |
+| **Exclusión** | `embarazo` | Embarazo actual (`no_aplica` si es hombre o tiene más de 50 años) |
+| **Exclusión** | `renal` | Insuficiencia renal grave (`VFG < 30 mL/min`) |
+| **Exclusión** | `insulina` | Uso actual de insulina |
+| **Exclusión** | `otro_estudio` | Participación en otro estudio clínico en los últimos 6 meses |
 
 > **Regla de clasificación:**
-> - `no_candidato`: incumple ≥ 1 inclusión **o** cumple ≥ 1 exclusión.
-> - `candidato` (*posible candidato*): cumple todas las inclusiones y no cumple ninguna exclusión (todas verificadas).
-> - `revisar`: no hay criterios descartantes, pero al menos un criterio queda en `sin información` o hay ambigüedad.
+> - `no_candidato`: incumple ≥ 1 inclusión (`no_cumple`) **o** cumple ≥ 1 exclusión (`cumple`).
+> - `candidato` (*posible candidato*): cumple las 3 inclusiones y todas las exclusiones son `no_cumple` o `no_aplica`.
+> - `revisar`: no hay criterios descartantes, pero al menos un criterio queda en `sin_info`.
 
 ---
 
@@ -85,7 +87,7 @@ Se utilizan dos métricas complementarias:
 | **Cristi (Asistente)** | `[TBD]` | `[TBD]` | **`0 / 10`** | **`100 %`** | **`0`** |
 
 ### Análisis de errores por criterio
-*(Completar con tabla de precisión/recall por cada uno de los 8 criterios de `EST-01` una vez ejecutada la evaluación.)*
+*(Completar con tabla de precisión/recall por cada uno de los 7 criterios de `EST-01` una vez ejecutada la evaluación.)*
 
 ### 3 errores explicados (requerido por CA7)
 1. **Error 1 — `[nota_id]`:** `[Criterio afectado, predicción vs. valor esperado, causa raíz (ej. negación implícita, abreviación clínica o ambigüedad temporal) y mejora propuesta.]`
@@ -115,7 +117,9 @@ Cristi/
 ├── README.md                          # Documentación principal y resultados (este archivo)
 ├── docs/
 │   └── especificacion_tecnica.md      # Diseño detallado, reglas R1–R8 y plan de pruebas CA1–CA7
-├── data/                              # Archivos de entrada del desafío (no versionar datos reales)
+├── data/
+│   ├── raw/                           # Archivos originales sin modificar (solo lectura)
+│   └── processed/                     # Notas anonimizadas y salidas intermedias
 ├── src/                               # Código fuente de Cristi y baseline de palabras clave
 ├── tests/                             # Pruebas automatizadas de CA1–CA6
 └── outputs/                           # Tabla de resultados, avisos generados y análisis de errores

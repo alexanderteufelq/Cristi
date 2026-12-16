@@ -1,0 +1,8 @@
+DATOS 100 % FICTICIOS. No corresponden a personas, pacientes, notas ni registros reales.
+Problema 3: Estudios clínicos, aviso al médico. Estudio ficticio EST-01 (ver criterios_EST-01.md).
+
+notas_clinicas.csv: 60 notas clínicas ficticias en texto libre. tipo_identificador 7 = número de historia clínica; sexo_biologico_codigo: 1 hombre, 2 mujer (Norma Técnica N°231). Diez traen datos personales inventados (nombre, teléfono, correo, RUT) a propósito para probar que se ocultan; los teléfonos y correos no existen y los RUT tienen dígito verificador inválido.
+etiquetas.csv: respuesta esperada de 30 de las 60 notas (10 candidatos, 14 no candidatos y 6 por revisar). Las otras 30 no tienen etiqueta.
+ejemplos_aceptacion.json: notas del paquete que sirven para los criterios de aceptación.
+CODIGOS_N231.md y codigos_n231/: listas oficiales usadas, copiadas sin cambios.
+Todo es inventado. Las reglas del estudio son un ejemplo del desafío.

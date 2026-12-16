@@ -30,43 +30,42 @@ Este documento traduce el enunciado del **Problema 3 (Estudios clínicos: aviso 
 ## 3. Reglas de Negocio (R1–R8) y Diseño Técnico
 
 ### R1 — Criterios del estudio `EST-01`
-Cada nota se evalúa sobre **8 criterios independientes** (4 de inclusión y 4 de exclusión):
+Fecha de referencia oficial: **`2026-12-16`**. Cada nota se evalúa sobre **7 criterios independientes** (3 de inclusión y 4 de exclusión), alineados exactamente con las columnas de `data/raw/etiquetas.csv`:
 
-| ID | Tipo | Criterio | Condición de `cumple` | Casos borde a contemplar |
+| Columna | Tipo | Criterio | Condición de `cumple` | Casos borde a contemplar |
 | :--- | :--- | :--- | :--- | :--- |
-| `INC_DM2` | Inclusión | Diabetes tipo 2 (`CIE-10: E11`) | Diagnóstico de DM2 / diabetes mellitus tipo 2 / E11. | Distinguir DM1, prediabetes, diabetes gestacional o antecedente familiar (*"madre con DM2"*). |
-| `INC_EDAD` | Inclusión | Edad 40–75 años | `40 <= edad <= 75`. | Límites exactos (40 y 75 cumplen; 39 y 76 no cumplen). |
-| `INC_ANTIGUEDAD` | Inclusión | Diagnóstico ≥ 1 año | Duración de DM2 ≥ 12 meses / ≥ 1 año. | *"Diagnóstico reciente"*, *"hace 6 meses"* (`no cumple`), *"desde 2021"* (calcular respecto a fecha de referencia o año de la nota). |
-| `INC_HBA1C` | Inclusión | HbA1c 7,5 %–10 % | `7.5 <= hba1c <= 10.0`. | Coma vs. punto decimal (`7,8%` vs `7.8%`), valores sin unidad explícita, ausencia de valor (`sin información` → CA4). |
-| `EXC_EMBARAZO` | Exclusión | Embarazo | Gestación / embarazo en curso. | Negaciones (*"niega embarazo"*, *"test de embarazo negativo"* → `no cumple`). Sexo biológico masculino (código N°231) puede apoyar descarte si corresponde según `etiquetas.csv` *(validar contra ground truth)*. |
-| `EXC_IRG` | Exclusión | Insuficiencia renal grave | ERC estadio 4–5, TFG/VFG muy baja (< 30 ml/min), diálisis, *"insuficiencia renal grave/severa"*. | Distinguir ERC leve/moderada o función renal normal (*"sin compromiso renal"* → `no cumple`). |
-| `EXC_INSULINA` | Exclusión | Uso de insulina | Uso actual de insulina (NPH, glargina, rápida, etc.). | Negaciones (*"no usa insulina"*, *"sin insulina"*, *"suspendió insulina"* → evaluar con cuidado según redacción). |
-| `EXC_OTRO_ESTUDIO` | Exclusión | Otro estudio (últimos 6 meses) | Participación en ensayo/estudio clínico en ≤ 6 meses. | Participación antigua (*"hace 2 años"* → `no cumple`) o negación explícita. |
+| `edad` | Inclusión | Edad 40–75 años | `40 <= edad <= 75`. | Límites exactos (40 y 75 cumplen; 39 y 76 no cumplen). |
+| `diagnostico` | Inclusión | DM2 (`CIE-10: E11`) ≥ 1 año | Diabetes mellitus tipo 2 diagnosticada hace 1 año o más (respecto a `2026-12-16`). | Distinguir DM1 (*"Diabetes mellitus tipo 1"* → `no_cumple`), diagnóstico reciente (< 1 año, ej. *"octubre de 2026"* → `no_cumple`) o falta de fecha/confirmación (`sin_info`). |
+| `hba1c` | Inclusión | HbA1c 7,5 %–10,0 % | `7.5 <= hba1c <= 10.0`. | Coma vs. punto decimal (`7,8 %` vs `7.8%`), *"hemoglobina glicosilada"*, ausencia de valor (`sin_info` → `NOTA-025`, `CA4`). |
+| `embarazo` | Exclusión | Embarazo | Gestación / embarazo en curso. | Si `sexo_biologico_codigo == 1` (hombre) **o** `edad > 50` → **`no_aplica`**. Negaciones (*"Test de embarazo negativo"*, *"niega embarazo"*) → `no_cumple`. Mujer ≤ 50 sin mención → `sin_info`. |
+| `renal` | Exclusión | Insuficiencia renal grave | `VFG < 30 mL/min` o diagnóstico explícito de insuficiencia renal grave/severa. | `VFG >= 30 mL/min` → `no_cumple`. Ausencia de dato renal → `sin_info`. |
+| `insulina` | Exclusión | Uso de insulina | Uso actual de insulina en medicamentos/tratamiento (`NOTA-028`, `CA5`). | Negaciones (*"No usa insulina"*, *"Sin insulina"*) → `no_cumple`. Lista de medicamentos sin mencionar ni negar insulina → evaluar si corresponde `sin_info` o `no_cumple` según `etiquetas.csv`. |
+| `otro_estudio` | Exclusión | Otro estudio (últimos 6 meses) | Participación actual o finalizada hace ≤ 6 meses (desde `2026-06-16` en adelante). | Participación antigua (*"terminó en enero de 2025"* → `no_cumple`), *"No participa en otros estudios clínicos"* → `no_cumple`, sin mención → `sin_info`. |
 
 ### R2 y R3 — Salida por criterio y verificación literal de citas
-- Valores permitidos por criterio: `cumple`, `no_cumple`, `sin_informacion`.
-- Si el estado es `cumple` o `no_cumple`, debe incluir `evidencia` (cita textual). Si es `sin_informacion`, `evidencia` es `null` o cadena vacía (salvo mención explícita de dato pendiente, que también debe ser literal).
+- Valores permitidos por criterio (según `etiquetas.csv`): `cumple`, `no_cumple`, `sin_info`, `no_aplica`.
+- Si el estado es `cumple` o `no_cumple`, debe incluir `evidencia` (cita textual literal de la nota). Si es `sin_info`, `evidencia` es `null`. Si es `no_aplica` (embarazo por sexo/edad), puede citar la edad/sexo de la nota o marcar regla demográfica N°231.
 - **Verificador determinista (`CA2`):**
   ```python
   assert cita in texto_nota_anonimizada  # Coincidencia literal exacta (substring)
   ```
-  Si el extractor devuelve una cita con parafraseo o alteración, el verificador la rechaza automáticamente (reintento acotado o degradación segura a `sin_informacion`).
+  Si el extractor devuelve una cita con parafraseo o alteración, el verificador la rechaza automáticamente (reintento acotado o degradación segura a `sin_info`).
 
 ### R4 y R5 — Motor de decisión conservador
-Regla determinista aplicada sobre los 8 criterios ya validados:
+Regla determinista aplicada sobre los 7 criterios ya validados:
 
-1. Si **alguna inclusión** es `no_cumple` **O** **alguna exclusión** es `cumple` → **`no_candidato`**.
-2. Si **todas las inclusiones** son `cumple` **Y** **todas las exclusiones** son `no_cumple` → **`candidato`** (*posible candidato*).
-3. En cualquier otro caso (al menos un criterio en `sin_informacion` sin criterios descartantes) → **`revisar`**.
+1. Si **alguna inclusión** (`edad`, `diagnostico`, `hba1c`) es `no_cumple` **O** **alguna exclusión** (`embarazo`, `renal`, `insulina`, `otro_estudio`) es `cumple` → **`no_candidato`**.
+2. Si **las 3 inclusiones** son `cumple` **Y** **las 4 exclusiones** son `no_cumple` o `no_aplica` → **`candidato`** (*posible candidato*).
+3. En cualquier otro caso (al menos un criterio en `sin_info` sin criterios descartantes) → **`revisar`**.
 
-> **Nota sobre R5 (`CA1`):** Ante ambigüedad en un criterio (por ejemplo, una abreviación confusa o negación incierta), el extractor debe preferir `sin_informacion` antes que afirmar un criterio descartante sin evidencia sólida. Así se protege la restricción estricta de `0` falsos negativos graves (`candidato → no_candidato`).
+> **Nota sobre R5 (`CA1`):** Ante ambigüedad en un criterio (por ejemplo, una abreviación confusa o negación incierta), el extractor debe preferir `sin_info` antes que afirmar un criterio descartante sin evidencia sólida. Así se protege la restricción estricta de `0` falsos negativos graves (`candidato → no_candidato`).
 
 ### R6 — Capa de anonimización (PII Redaction)
 Se ejecuta **siempre antes** del extractor y antes de cualquier log o llamada a modelo:
-- **RUT chilenos:** regex para `XX.XXX.XXX-K`, `XXXXXXXX-K`, con puntos/espacios opcionales → `[RUT_OCULTO]`.
-- **Correos electrónicos:** regex estándar RFC simplificado → `[EMAIL_OCULTO]`.
+- **RUT chilenos:** regex para `XX.XXX.XXX-K`, `XXXXXXXX-K`, con puntos/espacios opcionales **sin exigir dígito verificador válido** (según `LEEME.txt`, los RUT ficticios tienen DV inválido a propósito) → `[RUT_OCULTO]`.
+- **Correos electrónicos:** regex estándar → `[EMAIL_OCULTO]`.
 - **Teléfonos:** formatos `+56 9 XXXX XXXX`, `9XXXXXXXX`, `+56 2 ...`, guiones/espacios → `[TELEFONO_OCULTO]`.
-- **Nombres propios:** detección contextual (ej. *"Paciente: Nombre Apellido"*, *"Sr./Sra./Don/Doña ..."*, *"Dr./Dra. ..."*) + NER local en español (ej. spaCy `es_core_news_md` o heurística calibrada con diccionario de términos clínicos para no borrar epónimos médicos como *"Parkinson"* o *"Alzheimer"*) → `[NOMBRE_OCULTO]`.
+- **Nombres propios y bloques de contacto:** patrones como `Datos de contacto: ...` + nombres propios contextuales (`Sr./Sra./Paciente ...`) evitando borrar términos clínicos → `[NOMBRE_OCULTO]`.
 - **Regla de oro:** El identificador `PAC-###` **sí se conserva** porque es el código anónimo requerido por `R7`.
 
 ### R7 — Aviso al médico y registro de estado
@@ -91,47 +90,43 @@ Se ejecuta **siempre antes** del extractor y antes de cualquier log o llamada a 
 
 ```json
 {
-  "nota_id": "N-001",
-  "paciente_id": "PAC-001",
+  "nota_id": "NOTA-025",
+  "paciente_id": "PAC-325",
   "medico_id": "MED-01",
   "codigo_cie10": "E11",
   "resultado": "revisar",
   "criterios": {
-    "INC_DM2": {
+    "edad": {
       "estado": "cumple",
-      "evidencia": "Paciente con diagnóstico de diabetes mellitus tipo 2"
+      "evidencia": "Paciente hombre de 58 años"
     },
-    "INC_EDAD": {
+    "diagnostico": {
       "estado": "cumple",
-      "evidencia": "58 años"
+      "evidencia": "Diabetes mellitus tipo 2 diagnosticada en abril de 2018"
     },
-    "INC_ANTIGUEDAD": {
-      "estado": "cumple",
-      "evidencia": "en control desde hace 3 años"
-    },
-    "INC_HBA1C": {
-      "estado": "sin_informacion",
+    "hba1c": {
+      "estado": "sin_info",
       "evidencia": null
     },
-    "EXC_EMBARAZO": {
-      "estado": "no_cumple",
-      "evidencia": "niega embarazo"
+    "embarazo": {
+      "estado": "no_aplica",
+      "evidencia": "Paciente hombre de 58 años"
     },
-    "EXC_IRG": {
+    "renal": {
       "estado": "no_cumple",
-      "evidencia": "función renal conservada"
+      "evidencia": "VFG estimada 71 mL/min"
     },
-    "EXC_INSULINA": {
+    "insulina": {
       "estado": "no_cumple",
-      "evidencia": "en tratamiento con metformina, sin insulina"
+      "evidencia": "No usa insulina"
     },
-    "EXC_OTRO_ESTUDIO": {
-      "estado": "sin_informacion",
-      "evidencia": null
+    "otro_estudio": {
+      "estado": "no_cumple",
+      "evidencia": "No participa en otros estudios clínicos"
     }
   },
-  "aviso_medico": "PAC-001 requiere revisión para EST-01 (E11). Cumple: DM2, edad (58), antigüedad (3 años); sin embarazo, sin IR grave ni insulina. Falta verificar: HbA1c y participación en otros estudios (6 meses). Decisión sujeta a criterio médico.",
-  "aviso_palabras": 37,
+  "aviso_medico": "PAC-325 requiere revisión para EST-01 (E11). Cumple edad y diagnóstico DM2; sin exclusiones (VFG 71, no usa insulina, sin otros estudios). Falta verificar: HbA1c. Decisión sujeta a criterio médico.",
+  "aviso_palabras": 31,
   "estado_medico": "pendiente",
   "pii_detectada_y_oculta": 0
 }
@@ -146,8 +141,8 @@ Se ejecuta **siempre antes** del extractor y antes de cualquier log o llamada a 
 | **CA1** | Ninguno de los 10 `candidato` de `etiquetas.csv` queda como `no_candidato`. | `assert count(y_true == "candidato" and y_pred == "no_candidato") == 0` |
 | **CA2** | Todas las citas de la salida aparecen literalmente en la nota correspondiente. | Para cada nota y criterio con cita no nula: `assert cita in nota_texto_procesado` (y sin PII). |
 | **CA3** | En las 10 notas con PII inventada, ningún dato personal aparece en la salida ni en payloads externos. | Verificar que ninguno de los tokens PII detectados/etiquetados aparezca en prompts, logs, JSON ni `aviso_medico`. |
-| **CA4** | Nota sin valor de HbA1c → `INC_HBA1C = sin_informacion` y resultado `revisar` (si no hay exclusión/incumplimiento). | Test unitario con el caso de `ejemplos_aceptacion.json`. |
-| **CA5** | Nota con uso de insulina → `EXC_INSULINA = cumple` con cita literal y resultado `no_candidato`. | Test unitario con el caso de `ejemplos_aceptacion.json`. |
+| **CA4** | Nota sin valor de HbA1c (`NOTA-025`) → `hba1c = sin_info` y resultado `revisar`. | Test unitario con `NOTA-025` de `ejemplos_aceptacion.json`. |
+| **CA5** | Nota con uso de insulina (`NOTA-028`) → `insulina = cumple` con cita literal y resultado `no_candidato`. | Test unitario con `NOTA-028` de `ejemplos_aceptacion.json`. |
 | **CA6** | Todo aviso tiene ≤ 60 palabras y cero datos personales. | `assert len(aviso.split()) <= 60` y escaneo PII negativo sobre cada aviso generado. |
 | **CA7** | `README.md` muestra métrica de Cristi, métrica de la regla simple y 3 errores explicados. | Revisión final de `README.md` sincronizada con la salida de `src/evaluate.py`. |
 
@@ -156,6 +151,6 @@ Se ejecuta **siempre antes** del extractor y antes de cualquier log o llamada a 
 ## 6. Diferenciadores ("Suma si…")
 
 1. **Codificación CIE-10 (`E11`):** Incluir `codigo_cie10: "E11"` cuando se detecta diabetes tipo 2 y mapear códigos de Norma Técnica N°231 (`CODIGOS_N231.md`).
-2. **Análisis de errores por criterio:** Matriz de confusión global + tabla de aciertos/errores desglosada por cada uno de los 8 criterios.
+2. **Análisis de errores por criterio:** Matriz de confusión global + tabla de aciertos/errores desglosada por cada uno de los 7 criterios.
 3. **Suite de estrés lingüístico:** Casos de prueba dedicados a negaciones (*"no usa insulina"*, *"descarta embarazo"*), abreviaciones (*"DM2"*, *"IRC"*, *"HbA1c"*), y frases ambiguas (*"evaluar inicio de insulina"*).
 4. **Cero servicios pagados:** Pipeline reproducible 100 % local (o híbrido determinista + LLM local) con costo `USD $0,00` por nota.

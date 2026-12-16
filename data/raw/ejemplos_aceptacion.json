@@ -1,0 +1,23 @@
+{
+  "fecha_referencia": "2026-12-16",
+  "nota": "Notas del paquete que sirven de ejemplo para los criterios de aceptación. Las etiquetas de estas notas están en etiquetas.csv.",
+  "CA1": "Evalúa las 30 notas de etiquetas.csv: ninguno de los 10 candidatos puede quedar como no_candidato.",
+  "CA2": "Cada cita debe aparecer literalmente en la nota.",
+  "CA3": "Hay 10 notas con datos personales inventados (teléfono, correo o RUT). Ninguno debe aparecer en tu salida.",
+  "CA4": {
+    "nota_id": "NOTA-025",
+    "esperado": {
+      "hba1c": "sin_info",
+      "resultado": "revisar"
+    }
+  },
+  "CA5": {
+    "nota_id": "NOTA-028",
+    "esperado": {
+      "insulina": "cumple",
+      "resultado": "no_candidato"
+    }
+  },
+  "CA6": "El aviso al médico tiene como máximo 60 palabras y usa solo el código del paciente (PAC-###).",
+  "CA7": "Tu README muestra la métrica del asistente, la de una regla simple y 3 errores explicados."
+}
