@@ -2,7 +2,7 @@
 
 Implementación deliberadamente sencilla (búsqueda básica de palabras clave y
 números sin manejo fino de negaciones ni aritmética de fechas) para servir como
-referencia honesta contra los modelos de Cristi (Qwen, DREX, etc.).
+referencia honesta contra los modelos de Cristi (Mammoth-1, Qwen, ChatGPT).
 
 Cumple igualmente con anonimización previa (CA3), citas literales (CA2),
 motor de decisión (R4/R5) y aviso ≤ 60 palabras (CA6).
@@ -15,9 +15,9 @@ from typing import Dict, Optional
 
 from src.anonymizer import anonimizar_texto
 from src.rules import (
-    CIE10_DM2,
     CriterioEvaluado,
     decidir_resultado,
+    detectar_codigo_cie10,
     embarazo_no_aplica,
     generar_aviso_medico,
 )
@@ -46,8 +46,11 @@ def evaluar_nota_baseline(
     texto_raw = nota_row["texto"]
     if ya_anonimizada:
         texto = texto_raw
+        pii_ocultas = int(nota_row.get("pii_detectada_y_oculta", 0) or 0)
     else:
-        texto = anonimizar_texto(texto_raw, usar_regex=True, usar_ner=True).texto_anonimizado
+        anon_res = anonimizar_texto(texto_raw, usar_regex=True, usar_ner=True)
+        texto = anon_res.texto_anonimizado
+        pii_ocultas = anon_res.total_ocultos
 
     sexo_codigo = str(nota_row.get("sexo_biologico_codigo", "")).strip()
     criterios: Dict[str, CriterioEvaluado] = {}
@@ -117,7 +120,11 @@ def evaluar_nota_baseline(
         criterios["otro_estudio"] = CriterioEvaluado(estado="sin_info", evidencia=None)
 
     resultado = decidir_resultado(criterios)
-    codigo_cie10 = CIE10_DM2 if criterios["diagnostico"].estado == "cumple" else None
+    codigo_cie10 = detectar_codigo_cie10(
+        texto_nota=texto,
+        diagnostico_estado=criterios["diagnostico"].estado,
+        evidencia_dx=criterios["diagnostico"].evidencia,
+    )
     aviso = generar_aviso_medico(
         paciente_id=nota_row["paciente_id"],
         resultado=resultado,
@@ -135,4 +142,5 @@ def evaluar_nota_baseline(
         "aviso_medico": aviso,
         "aviso_palabras": len(aviso.split()) if aviso else 0,
         "estado_medico": "pendiente" if aviso else "no_aplica",
+        "pii_detectada_y_oculta": pii_ocultas,
     }

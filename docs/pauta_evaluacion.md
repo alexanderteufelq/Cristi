@@ -56,7 +56,7 @@ Además de aprobar los **6 criterios bloqueantes (`CA1–CA6`)** de la Sección 
 | 2 | **Exactitud granular por criterio** | **25 pts** | `25 × Exactitud` sobre `210` evaluaciones (`30 notas × 7 criterios`) | Acertar por la evidencia correcta en cada criterio, no por azar. |
 | 3 | **Eficiencia clínica (sin fatiga de alertas)** | **15 pts** | `10 × Recall(candidato)` + `5 × (1 - exceso_tasa_revisar)` | Detectar candidatos directo sin mandar todo a `revisar`. |
 | 4 | **Robustez lingüística (pruebas de estrés)** | **10 pts** | `10 × (% casos de estrés aprobados)` | Negaciones, DM1 vs DM2, fechas límite y valores borde (*Suma si…*). |
-| 5 | **Soberanía de datos, licencia y costo** | **10 pts** | Licencia/despliegue (`5`: open-weight permisivo Apache 2.0 hosteable libremente en UC CHRISTUS; `2`: open-weight con restricción comercial > USD \$1M como DREX Open RAIL-M; `0`: propietario) + costo (`5`: `$0` local; `3`: `< $0,001`/nota; `1`: `≥ $0,001`/nota) | Viabilidad legal/hospitalaria real y bonus *"sin servicios pagados"*. |
+| 5 | **Soberanía de datos, licencia y costo** | **10 pts** | Licencia/despliegue (`5`: open-weight permisivo Apache 2.0 hosteable libremente en UC CHRISTUS; `2`: open-weight con restricción comercial; `0`: propietario) + costo (`5`: `$0` local; `3`: `< $0,001`/nota; `1`: `≥ $0,001`/nota) | Viabilidad legal/hospitalaria real y despliegue *on-premise*. |
 | 6 | **Latencia y estabilidad de formato** | **5 pts** | `5 pts` si `< 2 s/nota` y `0` fallos JSON; `3 pts` si `2–5 s/nota`; `1 pt` si `> 5 s/nota` | Fluidez en consulta clínica y demo en Build Day. |
 | | **TOTAL** | **100 pts** | | |
 
@@ -66,7 +66,7 @@ Además de aprobar los **6 criterios bloqueantes (`CA1–CA6`)** de la Sección 
 
 | Modelo | Gate `CA1–CA6` | 1. Macro-F1 (35) | 2. Criterios (25) | 3. Eficiencia (15) | 4. Estrés (10) | 5. Soberanía/Costo (10) | 6. Latencia (5) | **TOTAL (100)** | Costo/nota |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Baseline** (palabras clave) | ❌ `NO APTO` | `7,42` | `17,50` | `5,00` | `2,50` | `10,00` | `5,00` | **`47,42`** | `$0,000000` |
+| **Baseline** (palabras clave) | ❌ `NO APTO` | `7,42` | `17,50` | `5,00` | `2,00` | `10,00` | `5,00` | **`46,92`** | `$0,000000` |
 | **Modelo 1:** Qwen (`qwen/qwen3.7-flash`) | ❌ `NO APTO` | `32,55` | `24,29` | `14,00` | `7,50` | `8,00` | `3,00` | **`89,34`** | `$0,000046` |
 | **Modelo 2:** Mammoth-1 (`baseten/mammoth-1`) 🏆 | ✅ **`APTO`** | **`35,00`** | **`25,00`** | **`15,00`** | **`10,00`** | **`8,00`** | **`5,00`** | **`98,00`** | `$0,000456` |
 | **Modelo 3:** ChatGPT (`openai/gpt-6-luna`) | ✅ `APTO` | `35,00` | `25,00` | `15,00` | `10,00` | `3,00` | `3,00` | **`91,00`** | `$0,000136` |
@@ -100,11 +100,11 @@ Al finalizar la evaluación, se deben documentar en `README.md`:
 
 ## 6. Checklist de Entregables y Puntos Extra
 
-- [ ] Código reproducible del asistente, baseline y evaluación (`src/`).
-- [ ] Suite automatizada de criterios de aceptación (`tests/`: `CA1`–`CA6`).
-- [ ] Tabla de resultados exportada (`outputs/`) y reflejada en `README.md`.
-- [ ] `README.md` con decisiones, resultados, 3 errores explicados, límites, privacidad y costo (`CA7`).
-- [ ] **Suma si:** Codificación CIE-10 (`E11`) + lectura de tablas Norma Técnica N°231 (`data/raw/codigos_n231/`).
-- [ ] **Suma si:** Análisis de errores por criterio.
-- [ ] **Suma si:** Pruebas con notas ambiguas, abreviadas o con negaciones.
-- [ ] **Suma si:** Funciona 100 % sin servicios pagados.
+- [x] Código reproducible del asistente, baseline y evaluación (`src/`).
+- [x] Suite automatizada de criterios de aceptación (`tests/`: `CA1`–`CA6`).
+- [x] Tabla de resultados exportada (`outputs/`) y reflejada en `README.md`.
+- [x] `README.md` con decisiones, resultados, 3 errores explicados, límites, privacidad y costo (`CA7`).
+- [x] **Suma si:** Codificación CIE-10 (`E11`) + lectura de tablas Norma Técnica N°231 (`data/raw/codigos_n231/`).
+- [x] **Suma si:** Análisis de errores por criterio.
+- [x] **Suma si:** Pruebas con notas ambiguas, abreviadas o con negaciones.
+- [ ] **Suma si:** Funciona 100 % sin servicios pagados *(en prototipo usa OpenRouter a `USD $0,000456/nota`; listo para despliegue local a `$0` vía `MAMMOTH_BASE_URL` en infraestructura UC CHRISTUS)*.

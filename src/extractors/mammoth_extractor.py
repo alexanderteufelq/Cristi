@@ -12,6 +12,7 @@ UNA SOLA llamada por nota (un solo forward pass):
 
 from __future__ import annotations
 
+import time
 from typing import Callable, Dict, List, Optional
 
 import requests
@@ -27,6 +28,7 @@ from src.rules import (
     CRITERIOS_TODOS,
     FECHA_REFERENCIA,
     CriterioEvaluado,
+    describir_sexo_n231,
     embarazo_no_aplica,
 )
 
@@ -139,10 +141,15 @@ def _llamar_decisions_api(
         "state": state,
         "questions": questions,
     }
-    resp = requests.post(url, headers=headers, json=payload, timeout=timeout)
-    if not resp.ok:
-        raise RuntimeError(f"HTTP {resp.status_code} en {url} (model={model}): {resp.text[:500]}")
-    return resp.json()
+    for intento in range(4):
+        resp = requests.post(url, headers=headers, json=payload, timeout=timeout)
+        if resp.status_code in {429, 502, 503, 504} and intento < 3:
+            time.sleep(2 * (intento + 1))
+            continue
+        if not resp.ok:
+            raise RuntimeError(f"HTTP {resp.status_code} en {url} (model={model}): {resp.text[:500]}")
+        return resp.json()
+    raise RuntimeError(f"Error HTTP transitorio persistente en {url} (model={model})")
 
 
 class MammothExtractor:
@@ -175,7 +182,7 @@ class MammothExtractor:
 
         texto_anon, oraciones = preparar_texto_seguro(nota_row, ya_anonimizada=ya_anonimizada)
         sexo_codigo = str(nota_row.get("sexo_biologico_codigo", "")).strip()
-        sexo_txt = "Hombre (1)" if sexo_codigo == "1" else "Mujer (2)"
+        sexo_txt = describir_sexo_n231(sexo_codigo)
 
         criterios: Dict[str, CriterioEvaluado] = {}
         criterios_activos: List[str] = []
@@ -249,6 +256,7 @@ class MammothExtractor:
         return construir_salida_estandar(
             nota_row=nota_row,
             criterios=criterios,
+            texto_anonimizado=texto_anon,
             usage_meta={
                 "model": raw.get("model", self.model),
                 "input_tokens": p_tok,

@@ -108,6 +108,20 @@ class TestAnonymizer(unittest.TestCase):
         self.assertNotIn("2345 6789", res.texto_anonimizado)
         self.assertEqual(detectar_pii_residual(res.texto_anonimizado, usar_ner=True), [])
 
+    def test_oculta_telefonos_con_dos_puntos_y_sin_prefijo_56(self) -> None:
+        """Capa 1 oculta teléfonos chilenos con ':' o sin +56 sin dañar datos clínicos."""
+        texto = (
+            "HbA1c 8,4 %, VFG 72 mL/min. "
+            "Teléfono: 9 5550 5687, Cel: 987654321, llamar al 912345678."
+        )
+        res = anonimizar_texto(texto, usar_regex=True, usar_ner=False)
+        self.assertNotIn("5550 5687", res.texto_anonimizado)
+        self.assertNotIn("987654321", res.texto_anonimizado)
+        self.assertNotIn("912345678", res.texto_anonimizado)
+        self.assertIn("HbA1c 8,4 %", res.texto_anonimizado)
+        self.assertIn("VFG 72 mL/min", res.texto_anonimizado)
+        self.assertEqual(detectar_pii_residual(res.texto_anonimizado, usar_ner=False), [])
+
 
 if __name__ == "__main__":
     unittest.main()

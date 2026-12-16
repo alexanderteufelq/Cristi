@@ -177,4 +177,4 @@ Se ejecuta **siempre antes** del extractor y antes de cualquier log o llamada a 
 1. **Codificación CIE-10 (`E11`):** Incluir `codigo_cie10: "E11"` cuando se detecta diabetes tipo 2 y mapear códigos de Norma Técnica N°231 (`CODIGOS_N231.md`).
 2. **Análisis de errores por criterio:** Matriz de confusión global + tabla de aciertos/errores desglosada por cada uno de los 7 criterios.
 3. **Suite de estrés lingüístico:** Casos de prueba dedicados a negaciones (*"no usa insulina"*, *"descarta embarazo"*), abreviaciones (*"DM2"*, *"IRC"*, *"HbA1c"*), y frases ambiguas (*"evaluar inicio de insulina"*).
-4. **Cero servicios pagados:** Pipeline reproducible 100 % local (o híbrido determinista + LLM local) con costo `USD $0,00` por nota.
+4. **Ruta a cero servicios pagados:** En prototipo corre vía OpenRouter (`USD $0,000456/nota` sobre texto anonimizado); al ser *open-weight* (Apache 2.0), soporta despliegue local/*on-premise* sin API key mediante `MAMMOTH_BASE_URL` con costo marginal `USD $0,00` por nota.

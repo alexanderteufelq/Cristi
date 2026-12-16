@@ -1,0 +1,9 @@
+# Dependencias principales de Cristi (Python 3.11+)
+requests>=2.31.0,<3.0.0
+spacy>=3.8.0,<4.0.0
+
+# Modelo NER local en español (Capa 2 de anonimización):
+# uv pip install https://github.com/explosion/spacy-models/releases/download/es_core_news_lg-3.8.0/es_core_news_lg-3.8.0-py3-none-any.whl
+#
+# Dependencia opcional solo para reproducir el benchmark comparativo NER (src/benchmark_ner.py):
+# gliner>=0.2.0

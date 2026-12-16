@@ -8,12 +8,14 @@ from typing import Dict, List, Optional
 
 from src.anonymizer import anonimizar_texto, detectar_pii_residual
 from src.rules import (
-    CIE10_DM2,
     CRITERIOS_TODOS,
+    DM1_TEXT_RE,
+    DM2_TEXT_RE,
     ESTADOS_CRITERIO_VALIDOS,
     FECHA_REFERENCIA,
     CriterioEvaluado,
     decidir_resultado,
+    detectar_codigo_cie10,
     dividir_oraciones_literales,
     embarazo_no_aplica,
     generar_aviso_medico,
@@ -63,7 +65,7 @@ def preparar_texto_seguro(
     if not ya_anonimizada:
         texto = anonimizar_texto(texto, usar_regex=True, usar_ner=True).texto_anonimizado
 
-    residual = detectar_pii_residual(texto, usar_ner=False)
+    residual = detectar_pii_residual(texto, usar_ner=True)
     if residual:
         raise PrivacyViolationError(
             f"CA3 BLOCKED: Se detectó PII residual antes de enviar a modelo externo: {residual}"
@@ -161,14 +163,13 @@ def aplicar_guardias_deterministas(
         vfg = int(m_vfg.group(1))
         criterios["renal"].estado = "cumple" if vfg < 30 else "no_cumple"
 
-    # 5. Fecha de diagnóstico DM2 (≥ 1 año respecto a 2026-12-16)
+    # 5. Fecha de diagnóstico DM2 (≥ 1 año respecto a 2026-12-16, verificación bidireccional)
     ev_dx = criterios["diagnostico"].evidencia or ""
-    if criterios["diagnostico"].estado == "cumple" and ev_dx:
+    if ev_dx and DM2_TEXT_RE.search(ev_dx) and not DM1_TEXT_RE.search(ev_dx):
         fecha_dx = _parsear_fecha_en_texto(ev_dx)
         if fecha_dx is not None:
             dias = (FECHA_REFERENCIA - fecha_dx).days
-            if dias < 365:
-                criterios["diagnostico"].estado = "no_cumple"
+            criterios["diagnostico"].estado = "cumple" if dias >= 365 else "no_cumple"
 
     # 6. Ventana de 6 meses para otro estudio (terminó hace > 183 días => no_cumple)
     ev_est = criterios["otro_estudio"].evidencia or ""
@@ -178,11 +179,13 @@ def aplicar_guardias_deterministas(
             dias_fin = (FECHA_REFERENCIA - fecha_fin).days
             criterios["otro_estudio"].estado = "cumple" if dias_fin <= 183 else "no_cumple"
 
-    # 7. Garantía CA2: ningún criterio con estado cumple/no_cumple sin cita literal válida
+    # 7. Garantía R2 / CA2: todo cumple/no_cumple exige cita literal no nula y válida
     for c in CRITERIOS_TODOS:
         if criterios[c].estado not in ESTADOS_CRITERIO_VALIDOS:
             criterios[c] = CriterioEvaluado(estado="sin_info", evidencia=None)
-        if criterios[c].evidencia and not verificar_cita_literal(criterios[c].evidencia, texto_anonimizado):
+        elif criterios[c].estado in {"cumple", "no_cumple"} and not criterios[c].evidencia:
+            criterios[c] = CriterioEvaluado(estado="sin_info", evidencia=None)
+        elif criterios[c].evidencia and not verificar_cita_literal(criterios[c].evidencia, texto_anonimizado):
             criterios[c] = CriterioEvaluado(estado="sin_info", evidencia=None)
 
     return criterios
@@ -192,15 +195,27 @@ def construir_salida_estandar(
     nota_row: Dict[str, str],
     criterios: Dict[str, CriterioEvaluado],
     usage_meta: Optional[Dict[str, object]] = None,
+    texto_anonimizado: Optional[str] = None,
+    pii_detectada_y_oculta: Optional[int] = None,
 ) -> Dict[str, object]:
     """Empaqueta la salida estándar de Cristi (R4, R5, R7, CA6, CIE-10 E11)."""
     resultado = decidir_resultado(criterios)
-    codigo_cie10 = CIE10_DM2 if criterios["diagnostico"].estado == "cumple" else None
+    texto_ref = texto_anonimizado if texto_anonimizado is not None else nota_row.get("texto", "")
+    codigo_cie10 = detectar_codigo_cie10(
+        texto_nota=texto_ref,
+        diagnostico_estado=criterios["diagnostico"].estado,
+        evidencia_dx=criterios["diagnostico"].evidencia,
+    )
     aviso = generar_aviso_medico(
         paciente_id=nota_row["paciente_id"],
         resultado=resultado,
         criterios=criterios,
         codigo_cie10=codigo_cie10,
+    )
+    pii_count = (
+        pii_detectada_y_oculta
+        if pii_detectada_y_oculta is not None
+        else int(nota_row.get("pii_detectada_y_oculta", 0) or 0)
     )
 
     salida: Dict[str, object] = {
@@ -213,6 +228,7 @@ def construir_salida_estandar(
         "aviso_medico": aviso,
         "aviso_palabras": len(aviso.split()) if aviso else 0,
         "estado_medico": "pendiente" if aviso else "no_aplica",
+        "pii_detectada_y_oculta": pii_count,
     }
     if usage_meta:
         salida["usage"] = usage_meta

@@ -41,9 +41,10 @@
         "confianza": 0.9959
       }
     },
-    "aviso_medico": "PAC-301: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
-    "aviso_palabras": 27,
+    "aviso_medico": "PAC-301: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Sin exclusiones: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 28,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4125,
@@ -93,9 +94,10 @@
         "confianza": 0.977
       }
     },
-    "aviso_medico": "PAC-302: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
-    "aviso_palabras": 27,
+    "aviso_medico": "PAC-302: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Sin exclusiones: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 28,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4709,
@@ -145,9 +147,10 @@
         "confianza": 0.9957
       }
     },
-    "aviso_medico": "PAC-303: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
-    "aviso_palabras": 27,
+    "aviso_medico": "PAC-303: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Sin exclusiones: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 28,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4153,
@@ -159,7 +162,7 @@
     "nota_id": "NOTA-004",
     "paciente_id": "PAC-304",
     "medico_id": "MED-06",
-    "codigo_cie10": null,
+    "codigo_cie10": "E11",
     "resultado": "no_candidato",
     "criterios": {
       "embarazo": {
@@ -200,6 +203,7 @@
     "aviso_medico": null,
     "aviso_palabras": 0,
     "estado_medico": "no_aplica",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4139,
@@ -252,6 +256,7 @@
     "aviso_medico": null,
     "aviso_palabras": 0,
     "estado_medico": "no_aplica",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4160,
@@ -301,9 +306,10 @@
         "confianza": 0.9945
       }
     },
-    "aviso_medico": "PAC-306: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
-    "aviso_palabras": 27,
+    "aviso_medico": "PAC-306: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Sin exclusiones: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 28,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4701,
@@ -325,37 +331,38 @@
       "edad": {
         "estado": "cumple",
         "evidencia": "Paciente hombre de 57 años.",
-        "confianza": 0.999
+        "confianza": 0.9991
       },
       "diagnostico": {
         "estado": "cumple",
         "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en noviembre de 2021, hipertensión arterial.",
-        "confianza": 0.998
+        "confianza": 0.9983
       },
       "hba1c": {
         "estado": "cumple",
         "evidencia": "Exámenes recientes: HbA1c 9,0 %, colesterol LDL 106 mg/dL.",
-        "confianza": 0.9986
+        "confianza": 0.9985
       },
       "renal": {
         "estado": "no_cumple",
         "evidencia": "Función renal: creatinina 1,2 mg/dL, VFG estimada 73 mL/min.",
-        "confianza": 0.9908
+        "confianza": 0.9932
       },
       "insulina": {
         "estado": "no_cumple",
         "evidencia": "No usa insulina.",
-        "confianza": 0.9985
+        "confianza": 0.999
       },
       "otro_estudio": {
         "estado": "no_cumple",
         "evidencia": "Participó en un estudio que terminó en enero de 2025.",
-        "confianza": 0.9882
+        "confianza": 0.99
       }
     },
-    "aviso_medico": "PAC-307: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
-    "aviso_palabras": 27,
+    "aviso_medico": "PAC-307: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Sin exclusiones: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 28,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4216,
@@ -408,6 +415,7 @@
     "aviso_medico": null,
     "aviso_palabras": 0,
     "estado_medico": "no_aplica",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4693,
@@ -460,6 +468,7 @@
     "aviso_medico": null,
     "aviso_palabras": 0,
     "estado_medico": "no_aplica",
+    "pii_detectada_y_oculta": 2,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 5062,
@@ -509,9 +518,10 @@
         "confianza": 0.9939
       }
     },
-    "aviso_medico": "PAC-310: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
-    "aviso_palabras": 27,
+    "aviso_medico": "PAC-310: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Sin exclusiones: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 28,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4709,
@@ -561,9 +571,10 @@
         "confianza": 0.9959
       }
     },
-    "aviso_medico": "PAC-311: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
-    "aviso_palabras": 27,
+    "aviso_medico": "PAC-311: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Sin exclusiones: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 28,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4153,
@@ -616,6 +627,7 @@
     "aviso_medico": null,
     "aviso_palabras": 0,
     "estado_medico": "no_aplica",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4160,
@@ -666,9 +678,10 @@
         "confianza": 0.9902
       }
     },
-    "aviso_medico": "PAC-313: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: embarazo, IR grave (VFG<30), insulina. Falta verificar: otro estudio (6m). Decisión sujeta al médico.",
-    "aviso_palabras": 30,
+    "aviso_medico": "PAC-313: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Sin exclusiones: embarazo, IR grave (VFG<30), insulina. Falta verificar: otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 31,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4645,
@@ -721,6 +734,7 @@
     "aviso_medico": null,
     "aviso_palabras": 0,
     "estado_medico": "no_aplica",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4661,
@@ -770,9 +784,10 @@
         "confianza": 0.9908
       }
     },
-    "aviso_medico": "PAC-315: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina. Falta verificar: otro estudio (6m). Decisión sujeta al médico.",
-    "aviso_palabras": 29,
+    "aviso_medico": "PAC-315: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Sin exclusiones: IR grave (VFG<30), insulina. Falta verificar: otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 30,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4942,
@@ -826,6 +841,7 @@
     "aviso_medico": null,
     "aviso_palabras": 0,
     "estado_medico": "no_aplica",
+    "pii_detectada_y_oculta": 2,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 5070,
@@ -876,9 +892,10 @@
         "confianza": 0.9967
       }
     },
-    "aviso_medico": "PAC-317: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Falta verificar: embarazo. Decisión sujeta al médico.",
-    "aviso_palabras": 30,
+    "aviso_medico": "PAC-317: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Sin exclusiones: IR grave (VFG<30), insulina, otro estudio (6m). Falta verificar: embarazo. Decisión sujeta al médico.",
+    "aviso_palabras": 31,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4701,
@@ -931,6 +948,7 @@
     "aviso_medico": null,
     "aviso_palabras": 0,
     "estado_medico": "no_aplica",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4733,
@@ -980,9 +998,10 @@
         "confianza": 0.9868
       }
     },
-    "aviso_medico": "PAC-319: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), otro estudio (6m). Falta verificar: insulina. Decisión sujeta al médico.",
-    "aviso_palabras": 29,
+    "aviso_medico": "PAC-319: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Sin exclusiones: IR grave (VFG<30), otro estudio (6m). Falta verificar: insulina. Decisión sujeta al médico.",
+    "aviso_palabras": 30,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 2,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 3822,
@@ -994,7 +1013,7 @@
     "nota_id": "NOTA-020",
     "paciente_id": "PAC-320",
     "medico_id": "MED-01",
-    "codigo_cie10": null,
+    "codigo_cie10": "E11",
     "resultado": "no_candidato",
     "criterios": {
       "edad": {
@@ -1036,6 +1055,7 @@
     "aviso_medico": null,
     "aviso_palabras": 0,
     "estado_medico": "no_aplica",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4878,
@@ -1089,6 +1109,7 @@
     "aviso_medico": null,
     "aviso_palabras": 0,
     "estado_medico": "no_aplica",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4894,
@@ -1138,9 +1159,10 @@
         "confianza": 0.9972
       }
     },
-    "aviso_medico": "PAC-322: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
-    "aviso_palabras": 27,
+    "aviso_medico": "PAC-322: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Sin exclusiones: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 28,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4139,
@@ -1191,9 +1213,10 @@
         "confianza": 0.9941
       }
     },
-    "aviso_medico": "PAC-323: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: embarazo, IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
-    "aviso_palabras": 28,
+    "aviso_medico": "PAC-323: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Sin exclusiones: embarazo, IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 29,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4942,
@@ -1205,7 +1228,7 @@
     "nota_id": "NOTA-024",
     "paciente_id": "PAC-324",
     "medico_id": "MED-01",
-    "codigo_cie10": null,
+    "codigo_cie10": "E11",
     "resultado": "revisar",
     "criterios": {
       "edad": {
@@ -1243,9 +1266,10 @@
         "confianza": 0.9931
       }
     },
-    "aviso_medico": "PAC-324: requiere revisión para EST-01. Cumple: edad (40-75), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Falta verificar: DM2 ≥1 año (E11). Decisión sujeta al médico.",
-    "aviso_palabras": 28,
+    "aviso_medico": "PAC-324: requiere revisión para EST-01 (E11). Cumple: edad (40-75), HbA1c (7,5-10%). Sin exclusiones: IR grave (VFG<30), insulina, otro estudio (6m). Falta verificar: DM2 ≥1 año (E11). Decisión sujeta al médico.",
+    "aviso_palabras": 30,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4645,
@@ -1295,9 +1319,10 @@
         "confianza": 0.997
       }
     },
-    "aviso_medico": "PAC-325: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Falta verificar: HbA1c (7,5-10%). Decisión sujeta al médico.",
-    "aviso_palabras": 29,
+    "aviso_medico": "PAC-325: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11). Sin exclusiones: IR grave (VFG<30), insulina, otro estudio (6m). Falta verificar: HbA1c (7,5-10%). Decisión sujeta al médico.",
+    "aviso_palabras": 30,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4733,
@@ -1350,6 +1375,7 @@
     "aviso_medico": null,
     "aviso_palabras": 0,
     "estado_medico": "no_aplica",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4174,
@@ -1403,6 +1429,7 @@
     "aviso_medico": null,
     "aviso_palabras": 0,
     "estado_medico": "no_aplica",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4958,
@@ -1456,6 +1483,7 @@
     "aviso_medico": null,
     "aviso_palabras": 0,
     "estado_medico": "no_aplica",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4733,
@@ -1506,9 +1534,10 @@
         "confianza": 0.9957
       }
     },
-    "aviso_medico": "PAC-329: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: embarazo, IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
-    "aviso_palabras": 28,
+    "aviso_medico": "PAC-329: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Sin exclusiones: embarazo, IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 29,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4950,
@@ -1561,6 +1590,7 @@
     "aviso_medico": null,
     "aviso_palabras": 0,
     "estado_medico": "no_aplica",
+    "pii_detectada_y_oculta": 2,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4449,
@@ -1610,9 +1640,10 @@
         "confianza": 0.9962
       }
     },
-    "aviso_medico": "PAC-331: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
-    "aviso_palabras": 27,
+    "aviso_medico": "PAC-331: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Sin exclusiones: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 28,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4153,
@@ -1630,42 +1661,43 @@
       "edad": {
         "estado": "cumple",
         "evidencia": "Paciente mujer de 43 años.",
-        "confianza": 0.9979
+        "confianza": 0.9974
       },
       "diagnostico": {
         "estado": "cumple",
         "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en enero de 2024, hipertensión arterial.",
-        "confianza": 0.9845
+        "confianza": 0.9767
       },
       "hba1c": {
         "estado": "cumple",
         "evidencia": "Exámenes recientes: HbA1c 9,7 %, colesterol LDL 100 mg/dL.",
-        "confianza": 0.9933
+        "confianza": 0.994
       },
       "embarazo": {
         "estado": "no_cumple",
         "evidencia": "Test de embarazo negativo.",
-        "confianza": 0.9845
+        "confianza": 0.9835
       },
       "renal": {
         "estado": "no_cumple",
         "evidencia": "Función renal: creatinina 1,3 mg/dL, VFG estimada 67 mL/min.",
-        "confianza": 0.9831
+        "confianza": 0.9778
       },
       "insulina": {
         "estado": "no_cumple",
         "evidencia": "Sin insulina.",
-        "confianza": 0.9959
+        "confianza": 0.994
       },
       "otro_estudio": {
         "estado": "no_cumple",
         "evidencia": "No participa en otros estudios clínicos.",
-        "confianza": 0.9973
+        "confianza": 0.9966
       }
     },
-    "aviso_medico": "PAC-332: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: embarazo, IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
-    "aviso_palabras": 28,
+    "aviso_medico": "PAC-332: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Sin exclusiones: embarazo, IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 29,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4910,
@@ -1718,6 +1750,7 @@
     "aviso_medico": null,
     "aviso_palabras": 0,
     "estado_medico": "no_aplica",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4669,
@@ -1770,6 +1803,7 @@
     "aviso_medico": null,
     "aviso_palabras": 0,
     "estado_medico": "no_aplica",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4500,
@@ -1819,9 +1853,10 @@
         "confianza": 0.9785
       }
     },
-    "aviso_medico": "PAC-335: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
-    "aviso_palabras": 27,
+    "aviso_medico": "PAC-335: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Sin exclusiones: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 28,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 2,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4512,
@@ -1871,9 +1906,10 @@
         "confianza": 0.997
       }
     },
-    "aviso_medico": "PAC-336: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: insulina, otro estudio (6m). Falta verificar: IR grave (VFG<30). Decisión sujeta al médico.",
-    "aviso_palabras": 29,
+    "aviso_medico": "PAC-336: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Sin exclusiones: insulina, otro estudio (6m). Falta verificar: IR grave (VFG<30). Decisión sujeta al médico.",
+    "aviso_palabras": 30,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4814,
@@ -1927,6 +1963,7 @@
     "aviso_medico": null,
     "aviso_palabras": 0,
     "estado_medico": "no_aplica",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4958,
@@ -1977,9 +2014,10 @@
         "confianza": 0.9956
       }
     },
-    "aviso_medico": "PAC-338: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: embarazo, IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
-    "aviso_palabras": 28,
+    "aviso_medico": "PAC-338: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Sin exclusiones: embarazo, IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 29,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4886,
@@ -2030,9 +2068,10 @@
         "confianza": 0.9961
       }
     },
-    "aviso_medico": "PAC-339: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11). Descartado: embarazo, IR grave (VFG<30), insulina, otro estudio (6m). Falta verificar: HbA1c (7,5-10%). Decisión sujeta al médico.",
-    "aviso_palabras": 30,
+    "aviso_medico": "PAC-339: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11). Sin exclusiones: embarazo, IR grave (VFG<30), insulina, otro estudio (6m). Falta verificar: HbA1c (7,5-10%). Decisión sujeta al médico.",
+    "aviso_palabras": 31,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4974,
@@ -2083,9 +2122,10 @@
         "confianza": 0.994
       }
     },
-    "aviso_medico": "PAC-340: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: embarazo, IR grave (VFG<30), otro estudio (6m). Falta verificar: insulina. Decisión sujeta al médico.",
-    "aviso_palabras": 30,
+    "aviso_medico": "PAC-340: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Sin exclusiones: embarazo, IR grave (VFG<30), otro estudio (6m). Falta verificar: insulina. Decisión sujeta al médico.",
+    "aviso_palabras": 31,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4718,
@@ -2135,9 +2175,10 @@
         "confianza": 0.9916
       }
     },
-    "aviso_medico": "PAC-341: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
-    "aviso_palabras": 27,
+    "aviso_medico": "PAC-341: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Sin exclusiones: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 28,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 2,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4449,
@@ -2191,6 +2232,7 @@
     "aviso_medico": null,
     "aviso_palabras": 0,
     "estado_medico": "no_aplica",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4950,
@@ -2241,9 +2283,10 @@
         "confianza": 0.9948
       }
     },
-    "aviso_medico": "PAC-343: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Falta verificar: embarazo. Decisión sujeta al médico.",
-    "aviso_palabras": 30,
+    "aviso_medico": "PAC-343: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Sin exclusiones: IR grave (VFG<30), insulina, otro estudio (6m). Falta verificar: embarazo. Decisión sujeta al médico.",
+    "aviso_palabras": 31,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4685,
@@ -2296,6 +2339,7 @@
     "aviso_medico": null,
     "aviso_palabras": 0,
     "estado_medico": "no_aplica",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4146,
@@ -2317,22 +2361,22 @@
       "edad": {
         "estado": "cumple",
         "evidencia": "Paciente hombre de 72 años.",
-        "confianza": 0.9972
+        "confianza": 0.9945
       },
       "diagnostico": {
         "estado": "cumple",
         "evidencia": "Antecedentes: Diabetes mellitus tipo 2 diagnosticada en enero de 2022, hipertensión arterial.",
-        "confianza": 0.9925
+        "confianza": 0.992
       },
       "hba1c": {
         "estado": "cumple",
         "evidencia": "Exámenes recientes: HbA1c 8,8 %, colesterol LDL 87 mg/dL.",
-        "confianza": 0.9953
+        "confianza": 0.9954
       },
       "renal": {
         "estado": "sin_info",
         "evidencia": null,
-        "confianza": 0.9744
+        "confianza": 0.9695
       },
       "insulina": {
         "estado": "no_cumple",
@@ -2342,12 +2386,13 @@
       "otro_estudio": {
         "estado": "no_cumple",
         "evidencia": "No participa en otros estudios clínicos.",
-        "confianza": 0.9936
+        "confianza": 0.9932
       }
     },
-    "aviso_medico": "PAC-345: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: insulina, otro estudio (6m). Falta verificar: IR grave (VFG<30). Decisión sujeta al médico.",
-    "aviso_palabras": 29,
+    "aviso_medico": "PAC-345: requiere revisión para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Sin exclusiones: insulina, otro estudio (6m). Falta verificar: IR grave (VFG<30). Decisión sujeta al médico.",
+    "aviso_palabras": 30,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4232,
@@ -2400,6 +2445,7 @@
     "aviso_medico": null,
     "aviso_palabras": 0,
     "estado_medico": "no_aplica",
+    "pii_detectada_y_oculta": 2,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4477,
@@ -2452,6 +2498,7 @@
     "aviso_medico": null,
     "aviso_palabras": 0,
     "estado_medico": "no_aplica",
+    "pii_detectada_y_oculta": 2,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4400,
@@ -2504,6 +2551,7 @@
     "aviso_medico": null,
     "aviso_palabras": 0,
     "estado_medico": "no_aplica",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4669,
@@ -2554,9 +2602,10 @@
         "confianza": 0.9976
       }
     },
-    "aviso_medico": "PAC-349: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: embarazo, IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
-    "aviso_palabras": 28,
+    "aviso_medico": "PAC-349: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Sin exclusiones: embarazo, IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 29,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4958,
@@ -2568,7 +2617,7 @@
     "nota_id": "NOTA-050",
     "paciente_id": "PAC-350",
     "medico_id": "MED-03",
-    "codigo_cie10": null,
+    "codigo_cie10": "E11",
     "resultado": "no_candidato",
     "criterios": {
       "embarazo": {
@@ -2609,6 +2658,7 @@
     "aviso_medico": null,
     "aviso_palabras": 0,
     "estado_medico": "no_aplica",
+    "pii_detectada_y_oculta": 2,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4435,
@@ -2658,9 +2708,10 @@
         "confianza": 0.9971
       }
     },
-    "aviso_medico": "PAC-351: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
-    "aviso_palabras": 27,
+    "aviso_medico": "PAC-351: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Sin exclusiones: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 28,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4725,
@@ -2710,9 +2761,10 @@
         "confianza": 0.9867
       }
     },
-    "aviso_medico": "PAC-352: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
-    "aviso_palabras": 27,
+    "aviso_medico": "PAC-352: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Sin exclusiones: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 28,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4797,
@@ -2765,6 +2817,7 @@
     "aviso_medico": null,
     "aviso_palabras": 0,
     "estado_medico": "no_aplica",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4174,
@@ -2817,6 +2870,7 @@
     "aviso_medico": null,
     "aviso_palabras": 0,
     "estado_medico": "no_aplica",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4709,
@@ -2869,6 +2923,7 @@
     "aviso_medico": null,
     "aviso_palabras": 0,
     "estado_medico": "no_aplica",
+    "pii_detectada_y_oculta": 2,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4821,
@@ -2918,9 +2973,10 @@
         "confianza": 0.9957
       }
     },
-    "aviso_medico": "PAC-356: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
-    "aviso_palabras": 27,
+    "aviso_medico": "PAC-356: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Sin exclusiones: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 28,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4160,
@@ -2970,9 +3026,10 @@
         "confianza": 0.9967
       }
     },
-    "aviso_medico": "PAC-357: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
-    "aviso_palabras": 27,
+    "aviso_medico": "PAC-357: posible candidato para EST-01 (E11). Cumple: edad (40-75), DM2 ≥1 año (E11), HbA1c (7,5-10%). Sin exclusiones: IR grave (VFG<30), insulina, otro estudio (6m). Decisión sujeta al médico.",
+    "aviso_palabras": 28,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4685,
@@ -2984,7 +3041,7 @@
     "nota_id": "NOTA-058",
     "paciente_id": "PAC-358",
     "medico_id": "MED-02",
-    "codigo_cie10": null,
+    "codigo_cie10": "E11",
     "resultado": "revisar",
     "criterios": {
       "embarazo": {
@@ -3022,9 +3079,10 @@
         "confianza": 0.9932
       }
     },
-    "aviso_medico": "PAC-358: requiere revisión para EST-01. Cumple: edad (40-75), HbA1c (7,5-10%). Descartado: IR grave (VFG<30), insulina, otro estudio (6m). Falta verificar: DM2 ≥1 año (E11). Decisión sujeta al médico.",
-    "aviso_palabras": 28,
+    "aviso_medico": "PAC-358: requiere revisión para EST-01 (E11). Cumple: edad (40-75), HbA1c (7,5-10%). Sin exclusiones: IR grave (VFG<30), insulina, otro estudio (6m). Falta verificar: DM2 ≥1 año (E11). Decisión sujeta al médico.",
+    "aviso_palabras": 30,
     "estado_medico": "pendiente",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4118,
@@ -3077,6 +3135,7 @@
     "aviso_medico": null,
     "aviso_palabras": 0,
     "estado_medico": "no_aplica",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4146,
@@ -3088,7 +3147,7 @@
     "nota_id": "NOTA-060",
     "paciente_id": "PAC-360",
     "medico_id": "MED-04",
-    "codigo_cie10": null,
+    "codigo_cie10": "E11",
     "resultado": "no_candidato",
     "criterios": {
       "embarazo": {
@@ -3129,6 +3188,7 @@
     "aviso_medico": null,
     "aviso_palabras": 0,
     "estado_medico": "no_aplica",
+    "pii_detectada_y_oculta": 0,
     "usage": {
       "model": "baseten/mammoth-1-20261021",
       "input_tokens": 4118,

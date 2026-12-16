@@ -35,8 +35,8 @@ flowchart LR
 - **Verificación estricta de citas (R3 / CA2):** Cada cita propuesta se valida con búsqueda literal sobre el texto anonimizado/original de la nota. Si no coincide exactamente, se descarta o degrada a `sin_info` para impedir evidencia fabricada.
 - **Privacidad antes del modelo (R6 / CA3):** La capa de anonimización corre localmente mediante expresiones regulares (sin exigir dígito verificador válido en RUT, ya que los RUT ficticios de prueba tienen DV inválido a propósito según `LEEME.txt`) y detección de nombres/contacto antes de construir cualquier prompt o salida.
 - **Fecha de referencia fija:** `2026-12-16` (usada para evaluar antigüedad del diagnóstico ≥ 1 año y participación en otros estudios en los últimos 6 meses).
-- **Operación abierta y desplegable en UC CHRISTUS:** El modelo ganador (**`baseten/mammoth-1`**, basado en `Qwen3.5-27B`) es un modelo de decisión probabilístico *open-weight* con uso comercial permitido: en el prototipo corre vía OpenRouter `/api/v1/decisions` sobre texto ya anonimizado (`USD $0,000456/nota`, `0,50 s/nota`), y en producción se despliega en la nube privada / *on-premise* de UC CHRISTUS con soberanía total de datos.
-- **Codificación estándar:** Diagnóstico de diabetes tipo 2 mapeado a **CIE-10 `E11`** y soporte para códigos de la **Norma Técnica N°231** (`tipo_identificador = 7`, `sexo_biologico_codigo`: `1 = Hombre`, `2 = Mujer`).
+- **Operación abierta y desplegable en UC CHRISTUS:** El modelo ganador (**`baseten/mammoth-1`**, basado en `Qwen3.5-27B`, licencia *open-weight* Apache 2.0) corre en el prototipo vía OpenRouter `/api/v1/decisions` sobre texto ya anonimizado (`USD $0,000456/nota`, `0,61 s/nota`), y soporta despliegue local/*on-premise* sin API key mediante `MAMMOTH_BASE_URL` en la infraestructura de UC CHRISTUS con soberanía total de datos y costo marginal `$0`.
+- **Codificación estándar:** Diagnóstico de diabetes mellitus tipo 2 mapeado a **CIE-10 `E11`** (independiente de la antigüedad ≥ 1 año exigida por `EST-01`) y lectura activa de las tablas oficiales de la **Norma Técnica N°231** (`data/raw/codigos_n231/`: `tipo_identificador = 7`, `sexo_biologico_codigo`: `1 = Hombre`, `2 = Mujer`).
 
 ---
 
@@ -82,14 +82,14 @@ Se utilizan dos métricas complementarias:
 
 ### Comparación oficial en `full30` (30 notas etiquetadas)
 
-| Modelo | Gate `CA1–CA6` | Macro-F1 | Accuracy | Errores críticos (`CA1`) | Exactitud 7 criterios (`210`) | Estrés (`8`) | Citas literales (`CA2`) | PII (`CA3`) | Latencia/nota | Costo real/nota | **Puntaje (100)** |
+| Modelo | Gate `CA1–CA6` | Macro-F1 | Accuracy | Errores críticos (`CA1`) | Exactitud 7 criterios (`210`) | Estrés | Citas literales (`CA2`) | PII (`CA3`) | Latencia/nota | Costo real/nota | **Puntaje (100)** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Regla simple (palabras clave)** | ❌ `NO APTO` | `0,2121` | `46,7 %` | `10 / 10` | `70,0 %` | `2/8` | `205/205` | `0` | `0,00 s` | `$0,000000` | **`47,42`** |
-| **Qwen (`qwen/qwen3.7-flash`)** | ❌ `NO APTO` | `0,9299` | `93,3 %` | `1 / 10` | `97,1 %` | `6/8` | `204/204` | `0` | `2,43 s` | `$0,000046` | **`89,34`** |
-| **ChatGPT (`openai/gpt-6-luna`)** | ✅ `APTO` | `1,0000` | `100,0 %` | `0 / 10` | `100,0 %` | `8/8` | `204/204` | `0` | `2,94 s` | `$0,000136` | **`91,00`** |
-| **Cristi — Mammoth-1 (`baseten/mammoth-1`)** 🏆 | ✅ **`APTO`** | **`1,0000`** | **`100,0 %`** | **`0 / 10`** | **`100,0 %`** | **`8/8`** | **`204/204`** | **`0`** | **`0,50 s`** | **`$0,000456`** | **`98,00`** |
+| **Regla simple (palabras clave)** | ❌ `NO APTO` | `0,2121` | `46,7 %` | `10 / 10` | `70,0 %` | `2/10` | `205/205` | `0` | `0,09 s` | `$0,000000` | **`46,92`** |
+| **Qwen (`qwen/qwen3.7-flash`)** *(benchmark)* | ❌ `NO APTO` | `0,9299` | `93,3 %` | `1 / 10` | `97,1 %` | `6/8` | `204/204` | `0` | `2,43 s` | `$0,000046` | **`89,34`** |
+| **ChatGPT (`openai/gpt-6-luna`)** *(benchmark)* | ✅ `APTO` | `1,0000` | `100,0 %` | `0 / 10` | `100,0 %` | `8/8` | `204/204` | `0` | `2,94 s` | `$0,000136` | **`91,00`** |
+| **Cristi — Mammoth-1 (`baseten/mammoth-1`)** 🏆 | ✅ **`APTO`** | **`1,0000`** | **`100,0 %`** | **`0 / 10`** | **`100,0 %`** | **`10/10`** | **`204/204`** | **`0`** | **`0,61 s`** | **`$0,000456`** | **`98,00`** |
 
-> En el **test ciego (`test_holdout`, `n=20`)**, **Mammoth-1** mantuvo **`98,00 / 100`** (`20/20`, `136/136` citas, `0,59 s/nota`) y **GPT-6 Luna** **`91,00 / 100`** (`20/20`), mientras que **Qwen 3.7 Flash** bajó a `81,32 / 100` (`2` errores críticos `CA1`), confirmando que no hubo sobreajuste.
+> En el **test ciego (`test_holdout`, `n=20`)**, **Mammoth-1** mantuvo **`98,00 / 100`** (`20/20`, `10/10` pruebas de estrés con negaciones, abreviaturas y frases ambiguas, `136/136` citas, `0,66 s/nota`) y en la **corrida completa de las 60 notas** (`outputs/resultados_60_notas.csv`) obtuvo `408/408` citas literales (`CA2`), `0` filtraciones PII (`CA3`) y `32/32` avisos válidos (`CA6`, promedio `USD $0,000457/nota`). Los 2 puntos restantes a `100/100` corresponden al costo de API en prototipo (`$0,000456/nota` vs. `$0` en despliegue *on-premise* vía `MAMMOTH_BASE_URL`).
 
 ### Análisis de errores por criterio (`full30`, 30 notas × 7 criterios)
 
@@ -157,20 +157,30 @@ Cristi/
 ```bash
 # 1. Crear entorno Python 3.11 e instalar dependencias
 uv venv --python 3.11 .venv
-uv pip install --python .venv/bin/python spacy requests
+uv pip install --python .venv/bin/python -r requirements.txt
 uv pip install --python .venv/bin/python https://github.com/explosion/spacy-models/releases/download/es_core_news_lg-3.8.0/es_core_news_lg-3.8.0-py3-none-any.whl
 
 # 2. Copiar .env.example a .env y configurar OPENROUTER_API_KEY
+#    (o MAMMOTH_BASE_URL para despliegue local/on-premise a $0 sin API key)
 cp .env.example .env
 
 # 3. Anonimizar notas (2 capas) y generar splits estratificados
 .venv/bin/python -m src.anonymizer
 .venv/bin/python -m src.split_data
 
-# 4. Ejecutar evaluación oficial (baseline + modelos) y pruebas unitarias
+# 4. Flujo principal de Cristi (baseline + Mammoth-1 + 60 notas + tests CA1–CA6)
 .venv/bin/python -m src.evaluate --model baseline --split full30
 .venv/bin/python -m src.evaluate --model mammoth --split full30
+.venv/bin/python -m src.run_all
 .venv/bin/python -m unittest discover -s tests -v
+
+# 5. Bandeja CLI del médico tratante y registro de decisión (R7)
+.venv/bin/python -m src.avisos --medico MED-06
+.venv/bin/python -m src.avisos --nota NOTA-025 --estado acepto_evaluar --comentario "Solicitar HbA1c"
+
+# (Opcional) Benchmarks comparativos con otros LLMs:
+# .venv/bin/python -m src.evaluate --model qwen --split full30
+# .venv/bin/python -m src.evaluate --model chatgpt_6_luna --split full30
 ```
 
 ---
@@ -179,5 +189,5 @@ cp .env.example .env
 
 > **Pregunta clave:** *Muestra una nota donde tu asistente se equivoca y explica por qué la decisión final no debe ser suya.*
 
-- **Nota elegida:** **`NOTA-006`** (`PAC-306`, mujer de 70 años con DM2 diagnosticada en *noviembre de 2024*, HbA1c `7,8 %`, VFG `75 mL/min`, no usa insulina). En nuestra evaluación comparativa, el LLM rápido (`qwen/qwen3.7-flash`) la descartó erróneamente como `no_candidato` (error crítico `CA1`) por un sesgo temporal al interpretar *"noviembre de 2024"* frente a la fecha de referencia `2026-12-16` — y en `NOTA-019`, `gpt-4o-mini` asumió ausencia de insulina cuando la nota simplemente omitía el dato (`sin_info`).
-- **Por qué la decisión siempre debe ser humana:** Incluso cuando un modelo alcanza métricas altas en notas sintéticas, el lenguaje clínico real tiene omisiones, matices temporales, diagnósticos en evolución y factores humanos (consentimiento informado, adherencia, preferencias del paciente y comorbilidades no escritas en la nota) que ningún sistema automático puede ni debe juzgar. El rol de **Cristi** es **ahorrar tiempo de búsqueda, transparentar la evidencia exacta y alertar al médico**, nunca reemplazar el criterio clínico ni la conversación con el paciente.
+- **Nota elegida:** **`NOTA-006`** (`PAC-306`, mujer de 70 años con DM2 diagnosticada en *noviembre de 2024*, HbA1c `7,8 %`, VFG `75 mL/min`, no usa insulina) junto al caso de estrés ambiguo **`STRESS-AMBIGUA-INS`** (*"Se evalúa iniciar insulina en próximo control si persiste descompensado"*). En nuestra evaluación comparativa, `qwen/qwen3.7-flash` descartó erróneamente a `PAC-306` como `no_candidato` (error crítico `CA1`) por un sesgo temporal al interpretar *"noviembre de 2024"* frente a `2026-12-16`; y en notas reales con lenguaje ambiguo o planes terapéuticos en evaluación (`STRESS-AMBIGUA-INS`), incluso el modelo ganador requiere derivar a `revisar` cuando la evidencia no es categórica.
+- **Por qué la decisión siempre debe ser humana:** Incluso cuando un modelo alcanza `30/30` en notas sintéticas y `10/10` en pruebas de estrés, la práctica clínica real contiene omisiones, planes terapéuticos condicionales, diagnósticos en evolución y factores humanos (consentimiento informado, adherencia, preferencias del paciente y comorbilidades no escritas en la nota) que ningún sistema automático puede ni debe juzgar. El rol de **Cristi** es **ahorrar tiempo de búsqueda, transparentar la evidencia literal exacta y registrar la decisión del médico (`visto`, `acepto_evaluar`, `descarto`)**, nunca reemplazar el criterio clínico ni la conversación con el paciente.

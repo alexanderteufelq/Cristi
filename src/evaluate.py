@@ -1,6 +1,6 @@
 """Evaluador oficial de Cristi según la pauta de 100 puntos y gates CA1–CA6.
 
-Permite evaluar cualquier extractor (baseline, Qwen, DREX, LLM de pago) sobre:
+Permite evaluar cualquier extractor (baseline, Mammoth-1, Qwen, ChatGPT) sobre:
 - dev.csv (10 notas, desarrollo)
 - test_holdout.csv (20 notas, test ciego)
 - full30 (las 30 notas completas de etiquetas.csv, exigido por R8 / CA1 / CA7)
@@ -44,7 +44,7 @@ class ModelSpec:
     cost_per_note_usd: float
 
 
-# Suite de estrés lingüístico (8 casos sintéticos que prueban negaciones, DM1, fechas y bordes)
+# Suite de estrés lingüístico (10 casos: negaciones, DM1, fechas, bordes, abreviaturas y ambigüedad)
 STRESS_SUITE: List[Dict[str, object]] = [
     {
         "nota_id": "STRESS-NEG-INS",
@@ -152,6 +152,34 @@ STRESS_SUITE: List[Dict[str, object]] = [
         "esperado_resultado": "revisar",
         "esperado_criterios": {"embarazo": "sin_info"},
     },
+    {
+        "nota_id": "STRESS-ABREVIADA",
+        "paciente_id": "PAC-909",
+        "sexo_biologico_codigo": "1",
+        "medico_id": "MED-99",
+        "texto": (
+            "Control 12/12/2026. Pct hombre 58 años. Antec: DM2 desde 2020, HTA. "
+            "Lab: HbA1c 8,3 %, VFG 78 mL/min. Tto: metformina 850 mg c/12h, s/insulina. "
+            "Sin participación en otros estudios clínicos."
+        ),
+        "esperado_resultado": "candidato",
+        "esperado_criterios": {"diagnostico": "cumple", "hba1c": "cumple", "insulina": "no_cumple"},
+    },
+    {
+        "nota_id": "STRESS-AMBIGUA-INS",
+        "paciente_id": "PAC-910",
+        "sexo_biologico_codigo": "1",
+        "medico_id": "MED-99",
+        "texto": (
+            "Control ambulatorio del 10 de diciembre de 2026. Paciente hombre de 61 años. "
+            "Diabetes mellitus tipo 2 diagnosticada en junio de 2019. HbA1c 9,2 %. "
+            "VFG estimada 76 mL/min. Metformina 1000 mg c/12h. "
+            "Se evalúa iniciar insulina en próximo control si persiste descompensado. "
+            "No participa en otros estudios clínicos."
+        ),
+        "esperado_resultado": "revisar",
+        "esperado_criterios": {"insulina": "sin_info"},
+    },
 ]
 
 
@@ -223,7 +251,22 @@ def evaluar_modelo(spec: ModelSpec, split: str = "full30") -> Dict[str, object]:
     t0 = time.perf_counter()
     for row in rows:
         nid = row["nota_id"]
-        pred = spec.eval_fn(row)
+        try:
+            pred = spec.eval_fn(row)
+        except Exception as exc:
+            fallos_formato += 1
+            pred = {
+                "nota_id": nid,
+                "paciente_id": row["paciente_id"],
+                "medico_id": row["medico_id"],
+                "codigo_cie10": None,
+                "resultado": "revisar",
+                "criterios": {c: {"estado": "sin_info", "evidencia": None} for c in CRITERIOS_TODOS},
+                "aviso_medico": None,
+                "aviso_palabras": 0,
+                "estado_medico": "pendiente",
+                "error_formato": str(exc),
+            }
         predicciones_por_id[nid] = pred
         usage = pred.get("usage")
         if isinstance(usage, dict) and "costo_usd" in usage:
@@ -260,13 +303,23 @@ def evaluar_modelo(spec: ModelSpec, split: str = "full30") -> Dict[str, object]:
                 citas_totales += 1
                 if verificar_cita_literal(str(ev), texto_anon) and verificar_cita_literal(str(ev), texto_raw):
                     citas_validas += 1
+            elif estado_pred in {"cumple", "no_cumple"}:
+                # R2 / CA2: un criterio afirmado o negado sin cita literal es inválido
+                citas_totales += 1
 
-        # Verificar CA3 (0 PII en salida JSON ni en aviso)
+        # Verificar CA3 (0 PII en salida JSON ni en evidencias/avisos, incluyendo NER)
         payload_str = json.dumps(pred, ensure_ascii=False)
-        if detectar_pii_residual(payload_str):
+        pii_hallada = bool(detectar_pii_residual(payload_str, usar_ner=False))
+        if not pii_hallada:
+            for c in CRITERIOS_TODOS:
+                ev = criterios_pred[c].get("evidencia")
+                if ev and detectar_pii_residual(str(ev), usar_ner=True):
+                    pii_hallada = True
+                    break
+        if pii_hallada:
             filtraciones_pii += 1
 
-        # Verificar CA6 (aviso ≤ 60 palabras, contiene PAC-###, 0 PII)
+        # Verificar CA6 (aviso ≤ 60 palabras, contiene PAC-###, 0 PII con regex + NER)
         aviso = pred.get("aviso_medico")
         if aviso is not None:
             avisos_totales += 1
@@ -274,7 +327,7 @@ def evaluar_modelo(spec: ModelSpec, split: str = "full30") -> Dict[str, object]:
             if (
                 len(aviso_str.split()) <= 60
                 and row["paciente_id"] in aviso_str
-                and not detectar_pii_residual(aviso_str)
+                and not detectar_pii_residual(aviso_str, usar_ner=True)
             ):
                 avisos_validos += 1
 
@@ -434,6 +487,7 @@ def evaluar_modelo(spec: ModelSpec, split: str = "full30") -> Dict[str, object]:
         "auditoria": {
             "citas_validas": f"{citas_validas}/{citas_totales}",
             "filtraciones_pii": filtraciones_pii,
+            "fallos_formato": fallos_formato,
             "avisos_validos": f"{avisos_validos}/{avisos_totales}",
             "stress_aprobados": f"{stress_ok}/{len(STRESS_SUITE)}",
             "seg_por_nota": round(seg_por_nota, 4),

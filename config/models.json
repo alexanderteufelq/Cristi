@@ -1,18 +1,18 @@
 {
-  "qwen": {
-    "base_url": "https://openrouter.ai/api/v1",
-    "model_id": "qwen/qwen3.7-flash",
-    "sovereignty_pts": 5.0,
-    "default_cost_per_note_usd": 0.0001,
-    "notes": "Qwen rápido (open-weight Apache 2.0), ideal para extracción JSON de baja latencia."
-  },
   "mammoth": {
     "base_url": "https://openrouter.ai/api/v1",
     "model_id": "baseten/mammoth-1",
     "confidence_threshold": 0.65,
     "sovereignty_pts": 5.0,
-    "default_cost_per_note_usd": 0.00005,
-    "notes": "Modelo de decisión probabilístico basado en Qwen3.5-27B ($0.10/M input, $0/M output)."
+    "default_cost_per_note_usd": 0.000456,
+    "notes": "Modelo ganador (open-weight Apache 2.0 basado en Qwen3.5-27B). Soporta OpenRouter y despliegue local vía MAMMOTH_BASE_URL ($0)."
+  },
+  "qwen": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "model_id": "qwen/qwen3.7-flash",
+    "sovereignty_pts": 5.0,
+    "default_cost_per_note_usd": 0.000046,
+    "notes": "Benchmark comparativo open-weight rápido (Apache 2.0)."
   },
   "chatgpt_6_luna": {
     "provider": "openrouter",
@@ -20,8 +20,8 @@
     "model_id": "openai/gpt-6-luna",
     "openrouter_model_id": "openai/gpt-6-luna",
     "sovereignty_pts": 0.0,
-    "default_cost_per_note_usd": 0.00015,
-    "notes": "Modelo liviano más reciente y económico de OpenAI ($0.10/$0.50 por 1M tokens)."
+    "default_cost_per_note_usd": 0.000136,
+    "notes": "Benchmark comparativo propietario OpenAI."
   },
   "chatgpt_4o_mini": {
     "provider": "openai_or_openrouter",
@@ -29,22 +29,6 @@
     "openrouter_model_id": "openai/gpt-4o-mini",
     "sovereignty_pts": 0.0,
     "default_cost_per_note_usd": 0.0004,
-    "notes": "Benchmark propietario OpenAI económico."
-  },
-  "chatgpt_4_1_mini": {
-    "provider": "openai_or_openrouter",
-    "model_id": "gpt-4.1-mini",
-    "openrouter_model_id": "openai/gpt-4.1-mini",
-    "sovereignty_pts": 0.0,
-    "default_cost_per_note_usd": 0.0008,
-    "notes": "Benchmark propietario OpenAI más reciente."
-  },
-  "chatgpt_4o": {
-    "provider": "openai_or_openrouter",
-    "model_id": "gpt-4o",
-    "openrouter_model_id": "openai/gpt-4o",
-    "sovereignty_pts": 0.0,
-    "default_cost_per_note_usd": 0.0025,
-    "notes": "Techo de referencia propietario OpenAI."
+    "notes": "Benchmark propietario usado en análisis de sobre-inferencia (dev)."
   }
 }

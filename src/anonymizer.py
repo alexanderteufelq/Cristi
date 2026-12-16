@@ -37,13 +37,19 @@ RUT_BARE_RE = re.compile(
     re.UNICODE,
 )
 
-# Teléfonos chilenos (+56 9 XXXX XXXX, +56 2 XXXX XXXX, etc.)
+# Teléfonos chilenos (+56 9 XXXX XXXX, +56 2 XXXX XXXX, y móviles/fijos con etiqueta o sin +56)
 PHONE_RE = re.compile(
     r"(?:\+?56\s*(?:9|2|[3-7]\d)\s*\d{3,4}[\s-]?\d{4}\b"
     r"|(?<=teléfono\s)\d[\d\s-]{7,12}\d\b"
     r"|(?<=telefono\s)\d[\d\s-]{7,12}\d\b"
     r"|(?<=fono\s)\d[\d\s-]{7,12}\d\b"
-    r"|(?<=cel\s)\d[\d\s-]{7,12}\d\b)",
+    r"|(?<=cel\s)\d[\d\s-]{7,12}\d\b"
+    r"|(?<=teléfono:\s)\d[\d\s-]{7,12}\d\b"
+    r"|(?<=telefono:\s)\d[\d\s-]{7,12}\d\b"
+    r"|(?<=fono:\s)\d[\d\s-]{7,12}\d\b"
+    r"|(?<=cel:\s)\d[\d\s-]{7,12}\d\b"
+    r"|(?<=llamar al\s)\d[\d\s-]{7,12}\d\b"
+    r"|\b9\s?\d{4}[\s-]?\d{4}\b)",
     re.IGNORECASE | re.UNICODE,
 )
 
@@ -105,6 +111,18 @@ NER_ALLOWLIST = {
     "hba1c",
     "vfg",
     "creatinina",
+    # Abreviaturas clínicas frecuentes
+    "pct",
+    "pacte",
+    "antec",
+    "lab",
+    "tto",
+    "dx",
+    "dm2",
+    "dm1",
+    "hta",
+    "irc",
+    "erc",
 }
 
 

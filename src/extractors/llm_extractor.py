@@ -26,7 +26,12 @@ from src.extractors.common import (
     resolver_evidencia_literal,
     validar_payload_sin_pii,
 )
-from src.rules import CRITERIOS_TODOS, FECHA_REFERENCIA, CriterioEvaluado
+from src.rules import (
+    CRITERIOS_TODOS,
+    FECHA_REFERENCIA,
+    CriterioEvaluado,
+    describir_sexo_n231,
+)
 
 
 SYSTEM_PROMPT = f"""Eres Cristi, un asistente clínico de extracción estricta para el estudio ficticio EST-01.
@@ -165,7 +170,7 @@ class LLMExtractor:
 
         texto_anon, oraciones = preparar_texto_seguro(nota_row, ya_anonimizada=ya_anonimizada)
         sexo_codigo = str(nota_row.get("sexo_biologico_codigo", "")).strip()
-        sexo_txt = "Hombre (1)" if sexo_codigo == "1" else "Mujer (2)"
+        sexo_txt = describir_sexo_n231(sexo_codigo)
 
         user_prompt = (
             f"Código paciente: {nota_row['paciente_id']}\n"
@@ -223,6 +228,7 @@ class LLMExtractor:
         return construir_salida_estandar(
             nota_row=nota_row,
             criterios=criterios,
+            texto_anonimizado=texto_anon,
             usage_meta={
                 "model": self.model,
                 "prompt_tokens": p_tok,
