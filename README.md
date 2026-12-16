@@ -184,17 +184,17 @@ cp .env.example .env
 ```
 
 ### Despliegue local / *on-premise* (`USD $0,00/nota`)
+- **En cualquier PC/notebook (100 % local y reproducible hoy con Ollama a `$0`):** [src/extractors/llm_extractor.py](src/extractors/llm_extractor.py) detecta `localhost`, omite la API key y corre directo contra el endpoint `/v1/chat/completions` de Ollama:
+  ```bash
+  ollama pull qwen2.5:7b
+  QWEN_BASE_URL=http://localhost:11434/v1 .venv/bin/python -m src.evaluate --model qwen --model-id qwen2.5:7b --split full30
+  ```
 - **En servidor GPU de UC CHRISTUS (`baselabs/mammoth-1`, Apache 2.0 + MIT):** al ser un modelo de decisión de 27B parámetros, requiere GPU CUDA con ~68–80 GB VRAM (ej. A100/H100 80 GB, imagen `pytorch/pytorch:2.8.0-cuda12.8-cudnn9-devel`) y su runtime nativo `OneJev`/`qev`:
   ```bash
   hf download baselabs/mammoth-1 --local-dir mammoth-1
   cd mammoth-1 && bash setup.sh
-  # Luego exponer el servicio local y apuntar Cristi sin API key:
+  # Exponer un wrapper HTTP compatible con POST /v1/decisions sobre qev.engine.DecisionEngine y apuntar Cristi sin API key:
   MAMMOTH_BASE_URL=http://localhost:8000/v1 .venv/bin/python -m src.evaluate --model mammoth --split full30
-  ```
-- **En un PC/notebook sin GPU de 80 GB (Ollama local a `$0`):** Cristi también soporta modelos livianos vía Ollama con `QWEN_BASE_URL`:
-  ```bash
-  ollama pull qwen2.5:14b
-  QWEN_BASE_URL=http://localhost:11434/v1 .venv/bin/python -m src.evaluate --model qwen --model-id qwen2.5:14b --split full30
   ```
 
 ---
