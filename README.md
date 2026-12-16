@@ -63,7 +63,8 @@ Fecha de referencia: **`2026-12-16`**.
 
 ## 4. Resguardos de Privacidad
 
-- **Datos cubiertos:** Nombres propios de pacientes/médicos en el texto, RUT (formatos con y sin puntos/guión), teléfonos (fijos y móviles chilenos), correos electrónicos y cualquier identificador distinto de `PAC-###`.
+- **Datos cubiertos:** Nombres propios de pacientes/médicos en el texto, RUT (formatos con y sin puntos/guión, incluso con DV inválido), teléfonos (fijos y móviles chilenos), correos electrónicos y cualquier identificador distinto de `PAC-###`.
+- **Defensa en profundidad (Regex + Safeguard NER local):** El primer filtro es determinista mediante expresiones regulares (cubre convenciones conocidas, teléfonos, correos y RUTs con DV inválido); como segunda capa (*safeguard*) se incorpora **`spaCy es_core_news_lg`** 100 % local (elegido tras benchmark contra `es_core_news_md` y `GLiNER multi-v2.1`: detecta `10/10` nombres reales sin regex, `0` falsos positivos en las 60 notas clínicas y `1,04 s` en CPU).
 - **Punto de bloqueo:** El enmascaramiento ocurre en el paso 1 del pipeline; el texto sin redactar nunca entra al motor de inferencia ni se escribe en reportes o avisos.
 - **Verificación automatizada (`CA3`):** Suite de pruebas sobre las 10 notas con PII inventada validando `0` filtraciones en prompts, salidas JSON y avisos al médico.
 - **Datos sintéticos:** Todas las notas del conjunto de prueba son 100 % ficticias (`LEEME.txt`).
@@ -116,7 +117,8 @@ Se utilizan dos métricas complementarias:
 Cristi/
 ├── README.md                          # Documentación principal y resultados (este archivo)
 ├── docs/
-│   └── especificacion_tecnica.md      # Diseño detallado, reglas R1–R8 y plan de pruebas CA1–CA7
+│   ├── especificacion_tecnica.md      # Diseño detallado, reglas R1–R8 y contrato JSON
+│   └── pauta_evaluacion.md            # Rúbrica de evaluación, métricas y checklist CA1–CA7
 ├── data/
 │   ├── raw/                           # Archivos originales sin modificar (solo lectura)
 │   └── processed/                     # Notas anonimizadas y salidas intermedias

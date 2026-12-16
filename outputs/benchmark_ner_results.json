@@ -1,0 +1,132 @@
+[
+  {
+    "modelo": "spaCy es_core_news_md (solo PER)",
+    "tiempo_60_notas_seg": 1.04,
+    "ms_por_nota": 17.4,
+    "nombres_reales": "10/10",
+    "telefonos_reales": "0/4",
+    "emails_reales": "0/6",
+    "notas_con_falsos_positivos": "60/60",
+    "total_falsos_positivos": 163,
+    "ejemplos_falsos_positivos": [
+      "Antecedentes",
+      "Diabetes",
+      "Paciente",
+      "Peso"
+    ],
+    "stress_cases": [
+      {
+        "id": "STRESS-1",
+        "detectados": [
+          "Pedro Soto Morales"
+        ],
+        "esperados_encontrados": "1/1"
+      },
+      {
+        "id": "STRESS-2",
+        "detectados": [
+          "Valentina Muñoz"
+        ],
+        "esperados_encontrados": "1/2"
+      },
+      {
+        "id": "STRESS-3",
+        "detectados": [
+          "Dr. Rodrigo Herrera"
+        ],
+        "esperados_encontrados": "1/3"
+      },
+      {
+        "id": "STRESS-4-CLEAN",
+        "detectados": [],
+        "esperados_encontrados": "0/0"
+      }
+    ]
+  },
+  {
+    "modelo": "spaCy es_core_news_lg (solo PER)",
+    "tiempo_60_notas_seg": 1.04,
+    "ms_por_nota": 17.4,
+    "nombres_reales": "10/10",
+    "telefonos_reales": "0/4",
+    "emails_reales": "0/6",
+    "notas_con_falsos_positivos": "0/60",
+    "total_falsos_positivos": 0,
+    "ejemplos_falsos_positivos": [],
+    "stress_cases": [
+      {
+        "id": "STRESS-1",
+        "detectados": [
+          "Pedro Soto Morales"
+        ],
+        "esperados_encontrados": "1/1"
+      },
+      {
+        "id": "STRESS-2",
+        "detectados": [
+          "Acude",
+          "Valentina Muñoz"
+        ],
+        "esperados_encontrados": "1/2"
+      },
+      {
+        "id": "STRESS-3",
+        "detectados": [
+          "Dr. Rodrigo Herrera"
+        ],
+        "esperados_encontrados": "1/3"
+      },
+      {
+        "id": "STRESS-4-CLEAN",
+        "detectados": [],
+        "esperados_encontrados": "0/0"
+      }
+    ]
+  },
+  {
+    "modelo": "GLiNER multi-v2.1 (nombre, tel, email, RUT)",
+    "tiempo_60_notas_seg": 15.71,
+    "ms_por_nota": 261.9,
+    "nombres_reales": "10/10",
+    "telefonos_reales": "4/4",
+    "emails_reales": "0/6",
+    "notas_con_falsos_positivos": "44/60",
+    "total_falsos_positivos": 54,
+    "ejemplos_falsos_positivos": [
+      "Paciente",
+      "Paciente hombre",
+      "Paciente mujer",
+      "teléfono"
+    ],
+    "stress_cases": [
+      {
+        "id": "STRESS-1",
+        "detectados": [
+          "Pedro Soto Morales"
+        ],
+        "esperados_encontrados": "1/1"
+      },
+      {
+        "id": "STRESS-2",
+        "detectados": [
+          "Valentina Muñoz",
+          "987654321"
+        ],
+        "esperados_encontrados": "2/2"
+      },
+      {
+        "id": "STRESS-3",
+        "detectados": [
+          "Dr. Rodrigo Herrera",
+          "RUT 15.234.567-0"
+        ],
+        "esperados_encontrados": "2/3"
+      },
+      {
+        "id": "STRESS-4-CLEAN",
+        "detectados": [],
+        "esperados_encontrados": "0/0"
+      }
+    ]
+  }
+]

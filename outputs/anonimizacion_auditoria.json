@@ -1,0 +1,19 @@
+{
+  "total_notas": 60,
+  "notas_con_pii_hibrido": 10,
+  "capa_1_regex": {
+    "email": 6,
+    "rut": 0,
+    "telefono": 4,
+    "nombre": 10,
+    "total": 20
+  },
+  "capa_2_ner_safeguard_sobre_post_regex": {
+    "nombre_ner": 0,
+    "total": 0
+  },
+  "comparativa_aislada_sin_regex": {
+    "notas_con_pii_solo_ner": 10,
+    "entidades_solo_ner": 10
+  }
+}
