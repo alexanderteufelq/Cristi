@@ -132,7 +132,7 @@ def _llamar_decisions_api(
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"
     if "openrouter.ai" in base_url:
-        headers["HTTP-Referer"] = "https://bitbucket.org/proyectos_ateufel/cristi"
+        headers["HTTP-Referer"] = "https://github.com/alexanderteufelq/cristi"
         headers["X-Title"] = "Cristi Clinical Trial Matcher (Mammoth-1)"
 
     url = base_url.rstrip("/") + "/decisions"
