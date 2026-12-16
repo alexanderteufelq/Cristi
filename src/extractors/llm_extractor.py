@@ -113,7 +113,6 @@ def _llamar_chat_completions(
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"
     if "openrouter.ai" in base_url:
-        headers["HTTP-Referer"] = "https://github.com/alexanderteufelq/cristi"
         headers["X-Title"] = "Cristi Clinical Trial Matcher"
 
     payload: Dict[str, object] = {
