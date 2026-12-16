@@ -46,19 +46,30 @@ Se reporta **exactitud y conteo de errores por cada criterio** para localizar de
 
 ---
 
-## 3. Comparación Obligatoria vs. Baseline (`R8`, `CA7`)
+## 3. Rúbrica por Puntos para Comparar Modelos (100 puntos)
 
-Cristi se evalúa **en las mismas 30 notas y con las mismas métricas** frente a una **regla simple de palabras clave** (sin manejo fino de negaciones, fechas ni contexto):
+Además de aprobar los **6 criterios bloqueantes (`CA1–CA6`)** de la Sección 1 (si falla alguno, el modelo queda **NO APTO** aunque sume puntos), cada modelo candidato se evalúa sobre **100 puntos** para elegir al ganador con criterio objetivo:
 
-| Dimensión | Regla simple (palabras clave) | Cristi (Asistente) | Meta |
-| :--- | :---: | :---: | :--- |
-| Macro-F1 (3 clases) | `[medir]` | `[medir]` | Cristi > Baseline |
-| Accuracy global | `[medir]` | `[medir]` | Cristi > Baseline |
-| Errores críticos (`candidato → no_candidato`) | `[medir]` | `0 / 10` | Cumplir `CA1` |
-| Exactitud promedio por criterio (7 criterios) | `[medir]` | `[medir]` | Cristi > Baseline |
-| Citas literales válidas (`CA2`) | `[medir]` | `100 %` | Cumplir `CA2` |
-| Filtraciones PII (`CA3`) | `0` | `0` | Cumplir `CA3` |
-| Costo por nota (`R8`) | `USD $0,00` | `USD $0,00` *(local)* | Transparentar costo |
+| # | Dimensión | Puntaje máx. | Fórmula de cálculo | Qué premia |
+| :-: | :--- | :---: | :--- | :--- |
+| 1 | **Clasificación por paciente (`Macro-F1`)** | **35 pts** | `35 × Macro-F1` (`candidato`, `no_candidato`, `revisar`) | Equilibrio real entre las 3 clases desbalanceadas. |
+| 2 | **Exactitud granular por criterio** | **25 pts** | `25 × Exactitud` sobre `210` evaluaciones (`30 notas × 7 criterios`) | Acertar por la evidencia correcta en cada criterio, no por azar. |
+| 3 | **Eficiencia clínica (sin fatiga de alertas)** | **15 pts** | `10 × Recall(candidato)` + `5 × (1 - exceso_tasa_revisar)` | Detectar candidatos directo sin mandar todo a `revisar`. |
+| 4 | **Robustez lingüística (pruebas de estrés)** | **10 pts** | `10 × (% casos de estrés aprobados)` | Negaciones, DM1 vs DM2, fechas límite y valores borde (*Suma si…*). |
+| 5 | **Soberanía de datos, licencia y costo** | **10 pts** | Licencia/despliegue (`5`: open-weight permisivo Apache 2.0 hosteable libremente en UC CHRISTUS; `2`: open-weight con restricción comercial > USD \$1M como DREX Open RAIL-M; `0`: propietario) + costo (`5`: `$0` local; `3`: `< $0,001`/nota; `1`: `≥ $0,001`/nota) | Viabilidad legal/hospitalaria real y bonus *"sin servicios pagados"*. |
+| 6 | **Latencia y estabilidad de formato** | **5 pts** | `5 pts` si `< 2 s/nota` y `0` fallos JSON; `3 pts` si `2–5 s/nota`; `1 pt` si `> 5 s/nota` | Fluidez en consulta clínica y demo en Build Day. |
+| | **TOTAL** | **100 pts** | | |
+
+> **Nota sobre splits (`dev` vs `test_holdout` vs `30 notas`):** Durante el desarrollo iteramos sobre `data/processed/dev.csv` (`10` notas). El puntaje comparativo final se reporta tanto en el **test ciego** (`data/processed/test_holdout.csv`, `20` notas) como en las **30 notas completas** (`data/raw/etiquetas.csv`, requerido por `R8`, `CA1` y `CA7`).
+
+### Tabla Comparativa (Scorecard — Baseline + 3 Modelos)
+
+| Modelo | Gate `CA1–CA6` | 1. Macro-F1 (35) | 2. Criterios (25) | 3. Eficiencia (15) | 4. Estrés (10) | 5. Soberanía/Costo (10) | 6. Latencia (5) | **TOTAL (100)** | Costo/nota |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Baseline** (palabras clave) | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `10` | `5` | **`[TBD]`** | `$0,00` |
+| **Modelo 1:** Qwen (open-weight) | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | **`[TBD]`** | `[TBD]` |
+| **Modelo 2:** DREX (probabilístico) | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | **`[TBD]`** | `[TBD]` |
+| **Modelo 3:** ChatGPT (OpenAI — de pago) | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | **`[TBD]`** | `[TBD]` |
 
 ---
 

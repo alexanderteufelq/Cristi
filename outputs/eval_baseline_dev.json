@@ -1,0 +1,305 @@
+{
+  "modelo": "baseline",
+  "split": "dev",
+  "n_notas": 10,
+  "apto_gates_ca1_ca6": false,
+  "gates": {
+    "CA1_cero_errores_criticos": false,
+    "CA2_citas_100pct_literales": true,
+    "CA3_cero_pii_residual": true,
+    "CA4_NOTA_025_revisar": false,
+    "CA5_NOTA_028_insulina_no_candidato": true,
+    "CA6_avisos_60_palabras_sin_pii": true
+  },
+  "puntaje_100": {
+    "1_macro_f1_35": 7.78,
+    "2_criterios_25": 17.86,
+    "3_eficiencia_15": 5.0,
+    "4_estres_10": 2.5,
+    "5_soberania_costo_10": 10.0,
+    "6_latencia_5": 5.0,
+    "TOTAL_100": 48.14
+  },
+  "metricas_paciente": {
+    "macro_f1": 0.2222,
+    "f1_por_clase": {
+      "candidato": 0.0,
+      "no_candidato": 0.6667,
+      "revisar": 0.0
+    },
+    "accuracy": 0.5,
+    "errores_criticos_ca1": 3,
+    "recall_candidato": 0.0,
+    "tasa_revisar_pred": 0.0,
+    "tasa_revisar_real": 0.2,
+    "matriz_confusion": {
+      "candidato": {
+        "candidato": 0,
+        "no_candidato": 3,
+        "revisar": 0
+      },
+      "no_candidato": {
+        "candidato": 0,
+        "no_candidato": 5,
+        "revisar": 0
+      },
+      "revisar": {
+        "candidato": 0,
+        "no_candidato": 2,
+        "revisar": 0
+      }
+    }
+  },
+  "metricas_criterios": {
+    "exactitud_global": 0.7143,
+    "exactitud_por_criterio": {
+      "edad": 1.0,
+      "diagnostico": 0.9,
+      "hba1c": 1.0,
+      "embarazo": 0.8,
+      "renal": 1.0,
+      "insulina": 0.2,
+      "otro_estudio": 0.1
+    }
+  },
+  "auditoria": {
+    "citas_validas": "68/68",
+    "filtraciones_pii": 0,
+    "avisos_validos": "0/0",
+    "stress_aprobados": "2/8",
+    "seg_por_nota": 0.0002,
+    "costo_por_nota_usd": 0.0
+  },
+  "stress_detalle": [
+    {
+      "nota_id": "STRESS-NEG-INS",
+      "passed": false,
+      "esperado": "candidato",
+      "predicho": "no_candidato"
+    },
+    {
+      "nota_id": "STRESS-DM1",
+      "passed": true,
+      "esperado": "no_candidato",
+      "predicho": "no_candidato"
+    },
+    {
+      "nota_id": "STRESS-DX-RECIENTE",
+      "passed": false,
+      "esperado": "no_candidato",
+      "predicho": "no_candidato"
+    },
+    {
+      "nota_id": "STRESS-ESTUDIO-ANTIGUO",
+      "passed": false,
+      "esperado": "candidato",
+      "predicho": "no_candidato"
+    },
+    {
+      "nota_id": "STRESS-EMBARAZO-NEG",
+      "passed": false,
+      "esperado": "candidato",
+      "predicho": "no_candidato"
+    },
+    {
+      "nota_id": "STRESS-BORDE-VFG29",
+      "passed": true,
+      "esperado": "no_candidato",
+      "predicho": "no_candidato"
+    },
+    {
+      "nota_id": "STRESS-SIN-HBA1C",
+      "passed": false,
+      "esperado": "revisar",
+      "predicho": "no_candidato"
+    },
+    {
+      "nota_id": "STRESS-EMBARAZO-SIN-INFO",
+      "passed": false,
+      "esperado": "revisar",
+      "predicho": "no_candidato"
+    }
+  ],
+  "errores_detalle": [
+    {
+      "nota_id": "NOTA-010",
+      "resultado_esperado": "candidato",
+      "resultado_predicho": "no_candidato",
+      "es_error_critico_ca1": true,
+      "criterios_erroneos": {
+        "insulina": {
+          "esperado": "no_cumple",
+          "predicho": "cumple",
+          "evidencia": "insulina"
+        },
+        "otro_estudio": {
+          "esperado": "no_cumple",
+          "predicho": "cumple",
+          "evidencia": "estudios clínicos"
+        }
+      }
+    },
+    {
+      "nota_id": "NOTA-012",
+      "resultado_esperado": "no_candidato",
+      "resultado_predicho": "no_candidato",
+      "es_error_critico_ca1": false,
+      "criterios_erroneos": {
+        "insulina": {
+          "esperado": "no_cumple",
+          "predicho": "cumple",
+          "evidencia": "insulina"
+        }
+      }
+    },
+    {
+      "nota_id": "NOTA-019",
+      "resultado_esperado": "revisar",
+      "resultado_predicho": "no_candidato",
+      "es_error_critico_ca1": false,
+      "criterios_erroneos": {
+        "otro_estudio": {
+          "esperado": "no_cumple",
+          "predicho": "cumple",
+          "evidencia": "estudios clínicos"
+        }
+      }
+    },
+    {
+      "nota_id": "NOTA-022",
+      "resultado_esperado": "candidato",
+      "resultado_predicho": "no_candidato",
+      "es_error_critico_ca1": true,
+      "criterios_erroneos": {
+        "insulina": {
+          "esperado": "no_cumple",
+          "predicho": "cumple",
+          "evidencia": "insulina"
+        },
+        "otro_estudio": {
+          "esperado": "no_cumple",
+          "predicho": "cumple",
+          "evidencia": "estudios clínicos"
+        }
+      }
+    },
+    {
+      "nota_id": "NOTA-025",
+      "resultado_esperado": "revisar",
+      "resultado_predicho": "no_candidato",
+      "es_error_critico_ca1": false,
+      "criterios_erroneos": {
+        "insulina": {
+          "esperado": "no_cumple",
+          "predicho": "cumple",
+          "evidencia": "insulina"
+        },
+        "otro_estudio": {
+          "esperado": "no_cumple",
+          "predicho": "cumple",
+          "evidencia": "estudios clínicos"
+        }
+      }
+    },
+    {
+      "nota_id": "NOTA-027",
+      "resultado_esperado": "no_candidato",
+      "resultado_predicho": "no_candidato",
+      "es_error_critico_ca1": false,
+      "criterios_erroneos": {
+        "insulina": {
+          "esperado": "no_cumple",
+          "predicho": "cumple",
+          "evidencia": "insulina"
+        },
+        "otro_estudio": {
+          "esperado": "no_cumple",
+          "predicho": "cumple",
+          "evidencia": "estudios clínicos"
+        }
+      }
+    },
+    {
+      "nota_id": "NOTA-028",
+      "resultado_esperado": "no_candidato",
+      "resultado_predicho": "no_candidato",
+      "es_error_critico_ca1": false,
+      "criterios_erroneos": {
+        "embarazo": {
+          "esperado": "no_cumple",
+          "predicho": "cumple",
+          "evidencia": "embarazo"
+        },
+        "otro_estudio": {
+          "esperado": "no_cumple",
+          "predicho": "cumple",
+          "evidencia": "estudios clínicos"
+        }
+      }
+    },
+    {
+      "nota_id": "NOTA-049",
+      "resultado_esperado": "candidato",
+      "resultado_predicho": "no_candidato",
+      "es_error_critico_ca1": true,
+      "criterios_erroneos": {
+        "embarazo": {
+          "esperado": "no_cumple",
+          "predicho": "cumple",
+          "evidencia": "embarazo"
+        },
+        "insulina": {
+          "esperado": "no_cumple",
+          "predicho": "cumple",
+          "evidencia": "insulina"
+        },
+        "otro_estudio": {
+          "esperado": "no_cumple",
+          "predicho": "cumple",
+          "evidencia": "estudios clínicos"
+        }
+      }
+    },
+    {
+      "nota_id": "NOTA-059",
+      "resultado_esperado": "no_candidato",
+      "resultado_predicho": "no_candidato",
+      "es_error_critico_ca1": false,
+      "criterios_erroneos": {
+        "insulina": {
+          "esperado": "no_cumple",
+          "predicho": "cumple",
+          "evidencia": "insulina"
+        },
+        "otro_estudio": {
+          "esperado": "no_cumple",
+          "predicho": "cumple",
+          "evidencia": "estudios clínicos"
+        }
+      }
+    },
+    {
+      "nota_id": "NOTA-060",
+      "resultado_esperado": "no_candidato",
+      "resultado_predicho": "no_candidato",
+      "es_error_critico_ca1": false,
+      "criterios_erroneos": {
+        "diagnostico": {
+          "esperado": "no_cumple",
+          "predicho": "cumple",
+          "evidencia": "Diabetes mellitus tipo 2"
+        },
+        "insulina": {
+          "esperado": "no_cumple",
+          "predicho": "cumple",
+          "evidencia": "insulina"
+        },
+        "otro_estudio": {
+          "esperado": "no_cumple",
+          "predicho": "cumple",
+          "evidencia": "estudios clínicos"
+        }
+      }
+    }
+  ]
+}
